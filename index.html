@@ -21,19 +21,65 @@ body{
   font-size:14px; line-height:1.5; color:var(--t1);
   background:var(--bg); -webkit-font-smoothing:antialiased;
 }
+::selection{background:rgba(51,112,255,.16);}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-thumb{background:#D5D7DE;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#C2C5CC;}
+::-webkit-scrollbar-track{background:transparent;}
 .wrap{max-width:1440px;margin:0 auto;padding:28px 24px 60px;}
-.page-hd{margin-bottom:20px;}
+.page-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
+.page-hd .hd-main{min-width:0;}
 .page-hd h1{font-size:20px;font-weight:600;letter-spacing:-.2px;}
-.page-hd p{font-size:13px;color:var(--t2);margin-top:6px;}
+.page-hd p{font-size:13px;color:var(--t2);margin-top:6px;line-height:1.7;max-width:680px;}
 .page-hd p .muted{color:var(--t3);}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);}
+.hd-actions{flex:none;display:flex;align-items:center;gap:10px;}
+.hd-link{font-family:inherit;font-size:12px;color:var(--t3);background:none;border:none;
+  padding:4px 2px;cursor:pointer;white-space:nowrap;transition:color .15s;}
+.hd-link:hover{color:var(--blue);}
+.rule-entry{flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:1px;
+  font-family:inherit;font-size:13px;height:32px;padding:0 12px;border:1px solid var(--bd);
+  border-radius:6px;background:#fff;color:var(--t2);cursor:pointer;transition:border-color .15s,color .15s,box-shadow .15s;white-space:nowrap;}
+.rule-entry:hover{border-color:var(--bd2);color:var(--blue);box-shadow:0 1px 3px rgba(31,35,41,.06);}
+.rule-entry .q{width:15px;height:15px;border-radius:50%;border:1px solid currentColor;
+  font-size:10px;line-height:13px;text-align:center;flex:none;font-weight:600;}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);
+  box-shadow:0 1px 3px rgba(31,35,41,.04);}
 
 .toolbar{
   display:flex;flex-wrap:wrap;align-items:center;gap:10px;
   padding:16px 18px;border-bottom:1px solid var(--bd);
 }
+.filter-hint{display:none;align-items:center;gap:7px;padding:8px 18px;background:#FAFBFC;
+  border-bottom:1px solid var(--bd);font-size:12px;color:var(--t2);line-height:1.6;}
+.filter-hint.show{display:flex;}
+.filter-hint b{font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;}
+.fh-dot{width:14px;height:14px;border-radius:50%;background:var(--blue-l);color:var(--blue);
+  font-size:10px;font-weight:700;font-style:normal;display:inline-flex;align-items:center;
+  justify-content:center;flex:none;}
 .field{display:flex;align-items:center;gap:6px;}
 .field label{font-size:13px;color:var(--t2);white-space:nowrap;}
+
+/* 字段问号提示 */
+.qmark{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;margin-left:4px;border:1px solid #C9CDD4;border-radius:50%;
+  color:var(--t3);font-size:10px;font-weight:600;line-height:1;cursor:help;
+  vertical-align:-2px;flex:none;user-select:none;transition:color .12s,border-color .12s;}
+.qmark:hover,.qmark:focus{color:var(--blue);border-color:var(--blue);outline:none;}
+.qmark::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 7px);
+  transform:translate(-50%,2px);width:max-content;max-width:236px;padding:7px 9px;
+  border-radius:6px;background:#2B2F36;color:#fff;font-size:12px;font-weight:400;
+  line-height:1.6;text-align:left;white-space:normal;opacity:0;visibility:hidden;
+  pointer-events:none;transition:opacity .12s,transform .12s;z-index:30;
+  box-shadow:0 4px 12px rgba(31,35,41,.16);}
+.qmark::before{content:'';position:absolute;left:50%;bottom:calc(100% + 3px);
+  transform:translate(-50%,2px);border:4px solid transparent;border-top-color:#2B2F36;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,transform .12s;z-index:30;}
+.qmark:hover::after,.qmark:focus::after{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.qmark:hover::before,.qmark:focus::before{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.qmark.tl::after{left:0;transform:translate(0,2px);}
+.qmark.tl::before{left:7px;transform:translate(0,2px);}
+.qmark.tl:hover::after,.qmark.tl:focus::after{transform:translate(0,0);}
+.qmark.tl:hover::before,.qmark.tl:focus::before{transform:translate(0,0);}
 input[type=text],input[type=date],input[type=datetime-local],select{
   font-family:inherit;font-size:13px;color:var(--t1);
   height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;
@@ -42,80 +88,118 @@ input[type=text],input[type=date],input[type=datetime-local],select{
 input[type=text]:focus,input[type=date]:focus,input[type=datetime-local]:focus,select:focus{
   border-color:var(--blue);box-shadow:0 0 0 2px rgba(51,112,255,.12);
 }
+input[type=text]:hover,input[type=date]:hover,input[type=datetime-local]:hover,select:hover{border-color:var(--bd2);}
+input[type=date]::-webkit-calendar-picker-indicator,
+input[type=datetime-local]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.55;}
 input::placeholder{color:var(--t3);}
 select{cursor:pointer;padding-right:26px;appearance:none;
   background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238F959E' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 9px center;}
+.search-input{padding-left:30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='6' cy='6' r='4.6' fill='none' stroke='%238F959E' stroke-width='1.5'/%3E%3Cpath d='M9.4 9.4L13 13' stroke='%238F959E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 9px center;}
 .btn{
   font-family:inherit;font-size:13px;height:32px;padding:0 14px;
   border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--t1);
-  cursor:pointer;transition:all .15s;white-space:nowrap;
+  cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s,transform .08s;white-space:nowrap;
 }
 .btn:hover{border-color:var(--bd2);background:#FAFAFB;}
-.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500;}
-.btn-primary:hover{background:var(--blue-h);border-color:var(--blue-h);}
+.btn:active{transform:translateY(.5px);}
+.btn:focus-visible,.btn-text:focus-visible,.rule-entry:focus-visible{
+  outline:2px solid rgba(51,112,255,.35);outline-offset:1px;border-radius:6px;}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500;
+  box-shadow:0 1px 2px rgba(51,112,255,.28);}
+.btn-primary:hover{background:var(--blue-h);border-color:var(--blue-h);box-shadow:0 2px 5px rgba(51,112,255,.3);}
+.btn-primary:active{box-shadow:none;}
 .btn-danger{background:var(--red);border-color:var(--red);color:#fff;font-weight:500;}
 .btn-danger:hover{opacity:.9;}
 .btn-text{border:none;background:none;padding:0 5px;height:auto;color:var(--blue);
-  font-family:inherit;font-size:13px;cursor:pointer;}
+  font-family:inherit;font-size:13px;cursor:pointer;border-radius:4px;transition:color .12s;}
 .btn-text:hover{background:none;text-decoration:underline;}
 .btn-text.danger{color:var(--red);}
+.btn-text[disabled]{color:var(--t3);cursor:not-allowed;text-decoration:none;background:none;}
+.btn-text.is-disabled{color:var(--t3);cursor:not-allowed;text-decoration:none;background:none;}
+.btn-text.is-disabled:hover{text-decoration:none;background:none;}
 .spacer{flex:1;}
 
 table{width:100%;border-collapse:collapse;table-layout:fixed;}
 thead th{
-  font-size:13px;font-weight:500;color:var(--t2);text-align:left;
+  font-size:12px;font-weight:500;color:var(--t3);text-align:left;
   padding:11px 16px;background:#FAFBFC;border-bottom:1px solid var(--bd);
-  white-space:nowrap;
+  white-space:nowrap;letter-spacing:.4px;
 }
 tbody td{padding:14px 16px;border-bottom:1px solid #F0F1F2;vertical-align:middle;font-size:13px;}
 tbody tr:last-child td{border-bottom:none;}
-tbody tr:hover{background:#FBFCFF;}
-.col-idx{width:4%;} .col-cond{width:25%;} .col-scope{width:11%;}
-.col-estat{width:9%;} .col-enstat{width:9%;} .col-time{width:27%;} .col-op{width:15%;}
+tbody tr{transition:background-color .15s;}
+tbody tr:hover{background:#F7F9FE;}
+.col-idx{width:4%;} .col-cond{width:33%;} .col-trig{width:16%;}
+.col-enstat{width:10%;} .col-task{width:14%;} .col-op{width:23%;}
 
 .idx-num{color:var(--t3);font-variant-numeric:tabular-nums;}
 
-.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
-.chip{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:1px 8px;border-radius:10px;background:var(--blue-l);
-  color:var(--blue);font-size:12px;line-height:18px;max-width:100%;
-}
-.chip .x{cursor:pointer;opacity:.55;font-size:13px;line-height:1;}
-.chip .x:hover{opacity:1;}
-.chip-num{font-size:12px;color:var(--t3);cursor:default;}
-.op-pre{font-size:12px;color:var(--t3);margin-right:2px;}
+.c-row{display:flex;align-items:center;gap:5px;min-width:0;line-height:20px;}
+.c-row + .c-row{margin-top:2px;}
+.c-and{font-size:11px;color:var(--t3);flex:none;margin-right:-1px;}
+.c-fld{font-size:12px;color:var(--t2);font-weight:500;flex:none;white-space:nowrap;}
+.c-rel{font-size:11px;color:var(--t3);flex:none;white-space:nowrap;}
+.c-kws{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  flex:0 1 auto;font-size:12px;}
+.c-kw{color:var(--t1);}
+.c-kw + .c-kw::before{content:'、';color:var(--t3);margin:0 1px;}
+.c-kw-more{flex:none;font-size:11px;color:var(--t3);margin-left:-1px;
+  font-variant-numeric:tabular-nums;}
+.c-more{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:0;
+  border:none;background:none;color:var(--t2);font-family:inherit;font-size:12px;
+  line-height:18px;cursor:pointer;transition:color .12s;}
+.c-more:hover{color:var(--blue);}
+.c-more:focus-visible{outline:2px solid rgba(51,112,255,.35);outline-offset:2px;border-radius:3px;}
+.c-chev{width:9px;height:9px;flex:none;opacity:.65;}
+.c-empty{font-size:12px;color:var(--t3);}
 
 .tm-line{font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums;
   line-height:1.7;white-space:nowrap;}
-.tm-line .sep{color:var(--t3);margin:0 4px;}
-.tm-line .tm-always{color:var(--t3);}
+.tm-line .trig-any{color:var(--t3);}
+.tm-line .trig-aft{color:var(--t3);}
 
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;
-  padding:2px 8px;border-radius:10px;white-space:nowrap;line-height:18px;}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;
+  padding:2px 9px;border-radius:999px;white-space:nowrap;line-height:18px;}
 .badge .bdot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none;}
 .b-green{background:var(--green-l);color:#009A25;}
 .b-orange{background:var(--orange-l);color:#B25E00;}
 .b-gray{background:var(--fill);color:var(--t2);}
 .b-blue{background:var(--blue-l);color:var(--blue);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin{width:8px;height:8px;border:1.5px solid currentColor;border-right-color:transparent;
+  border-radius:50%;animation:spin .8s linear infinite;display:inline-block;flex:none;}
+.task-n{font-size:12px;color:var(--t3);margin-top:3px;font-variant-numeric:tabular-nums;}
+.task-n.zero{color:var(--t3);}
 
 .op-cell{white-space:nowrap;}
+.op-cell .btn-text{padding:0 6px;}
 
-.empty{padding:64px 20px;text-align:center;color:var(--t3);font-size:13px;}
-.empty .big{font-size:15px;color:var(--t2);margin-bottom:6px;}
+.empty{padding:52px 20px 56px;text-align:center;color:var(--t3);font-size:13px;}
+.empty svg{display:block;margin:0 auto 14px;}
+.empty .big{font-size:14px;color:var(--t2);margin-bottom:6px;font-weight:500;}
+.empty-link{font:inherit;color:var(--blue);background:none;border:none;padding:0;cursor:pointer;}
+.empty-link:hover{text-decoration:underline;}
 .pager{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;
   border-top:1px solid var(--bd);font-size:13px;color:var(--t2);}
+#pageInfo{font-variant-numeric:tabular-nums;}
 .pager .btns{display:flex;gap:8px;}
+.pager .btns .btn{height:30px;padding:0 12px;font-size:12px;}
 .pager button:disabled{opacity:.45;cursor:not-allowed;}
 
 .mask{position:fixed;inset:0;background:rgba(31,35,41,.45);display:none;
-  align-items:center;justify-content:center;z-index:100;padding:20px;}
-.mask.show{display:flex;}
+  align-items:center;justify-content:center;z-index:100;padding:20px;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.mask.show{display:flex;animation:fadein .15s ease-out;}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
 .modal{background:#fff;border-radius:var(--r-lg);width:560px;max-width:100%;
-  max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 8px 32px rgba(0,0,0,.16);
-  animation:pop .16s ease-out;}
-@keyframes pop{from{transform:translateY(6px) scale(.99);opacity:0;}to{transform:none;opacity:1;}}
+  max-height:calc(100vh - 40px);overflow:auto;
+  box-shadow:0 12px 40px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06);
+  animation:pop .18s cubic-bezier(.2,.7,.3,1);}
+.modal.edit-modal{width:700px;}
+@keyframes pop{from{transform:translateY(8px) scale(.985);opacity:0;}to{transform:none;opacity:1;}}
 .modal-hd{display:flex;align-items:center;justify-content:space-between;
   padding:18px 22px 14px;border-bottom:1px solid var(--bd);}
 .modal-hd h3{font-size:15px;font-weight:600;}
@@ -123,31 +207,77 @@ tbody tr:hover{background:#FBFCFF;}
   width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;}
 .modal-hd .close:hover{background:var(--fill);color:var(--t1);}
 .modal-bd{padding:20px 22px;}
-.modal-ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 18px;}
+.edit-warn{display:none;margin-bottom:14px;padding:8px 10px;border-radius:6px;
+  background:var(--orange-l);color:#B25E00;font-size:13px;line-height:1.6;}
+.edit-warn.show{display:block;}
+.modal-ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 18px;
+  border-top:1px solid #F0F1F2;background:#fff;position:sticky;bottom:0;
+  border-radius:0 0 var(--r-lg) var(--r-lg);}
 .form-item{margin-bottom:18px;}
 .form-item:last-child{margin-bottom:0;}
 .form-item>label.lb{display:block;font-size:13px;color:var(--t2);margin-bottom:8px;}
 .form-item>label.lb .req{color:var(--red);margin-left:2px;}
 
-.condbox{border:1px solid var(--bd);border-radius:var(--r);padding:12px;background:#FAFBFC;}
-.condrow{display:flex;gap:8px;align-items:flex-start;}
-.condrow select{flex:none;width:132px;}
-.condrow .fixed{flex:none;height:32px;display:flex;align-items:center;padding:0 10px;
-  font-size:13px;color:var(--t2);background:var(--fill);border:1px solid var(--bd);
-  border-radius:6px;white-space:nowrap;}
-.kwbox{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px;align-items:center;
-  min-height:32px;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;
-  background:#fff;cursor:text;transition:border-color .15s,box-shadow .15s;}
+.condbox{border:1px solid var(--bd);border-radius:8px;background:#fff;padding:12px 14px 10px;
+  transition:border-color .15s;}
+.condbox:focus-within{border-color:var(--bd2);}
+.lb-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.lb-row .lb{font-size:13px;color:var(--t2);}
+.lb-row .req{color:var(--red);margin-left:2px;}
+.kw-count{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums;flex:none;}
+.kw-count.over{color:var(--red);}
+
+.crow{display:grid;grid-template-columns:26px minmax(0,1fr) 22px;gap:8px;align-items:flex-start;}
+.cgut{display:flex;justify-content:center;}
+.crow .cgut{padding-top:7px;}
+.cnum{width:18px;height:18px;border-radius:5px;background:var(--fill);color:var(--t3);
+  font-size:11px;font-weight:600;line-height:18px;text-align:center;
+  font-variant-numeric:tabular-nums;transition:background-color .12s,color .12s;}
+.crow:hover .cnum{background:var(--blue-l);color:var(--blue);}
+.cbody{display:flex;align-items:flex-start;gap:2px;min-width:0;}
+.csel{appearance:none;-webkit-appearance:none;flex:none;height:32px;border:1px solid transparent;
+  border-radius:6px;background-color:transparent;font-size:13px;cursor:pointer;
+  background-repeat:no-repeat;background-position:right 4px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 3l2.5 2.5L6.5 3' fill='none' stroke='%238F959E' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transition:background-color .12s;}
+.csel:hover{background-color:var(--fill);}
+.csel:focus{outline:none;border-color:var(--bd2);background-color:#fff;}
+.csel.sel-field{width:116px;padding:0 17px 0 5px;color:var(--t1);font-weight:500;}
+.csel.sel-join{width:auto;padding:0 17px 0 3px;color:var(--t2);}
+
+.cjoin{position:relative;display:flex;align-items:center;justify-content:center;height:28px;}
+.cjoin::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#F0F1F3;}
+.cand{position:relative;z-index:1;font-size:11px;color:var(--t2);background:#fff;
+  padding:0 8px;line-height:14px;letter-spacing:1px;}
+
+.cdel{width:22px;height:22px;margin-top:5px;border:none;padding:0;border-radius:5px;
+  background:transparent;color:var(--t3);font-size:13px;line-height:22px;text-align:center;
+  cursor:pointer;opacity:.45;transition:opacity .12s,background-color .12s,color .12s;}
+.cdel:hover{opacity:1;color:var(--red);background:#FEF1F1;}
+.cdel.hide{visibility:hidden;}
+.kwbox{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
+  min-height:32px;max-height:100px;overflow-y:auto;padding:2px 6px;border:1px solid var(--bd);
+  border-radius:6px;background:#fff;cursor:text;transition:border-color .15s,box-shadow .15s;}
 .kwbox.focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(51,112,255,.12);}
-.kwbox input{flex:1;min-width:90px;height:24px;border:none;outline:none;
+.kwbox.err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
+.kwbox input{flex:1;min-width:84px;height:26px;border:none;outline:none;
   box-shadow:none!important;padding:0 2px;font-size:13px;background:transparent;}
 .kwbox input:focus{border:none;box-shadow:none!important;}
-.kw-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--t3);}
-.kw-meta .over{color:var(--red);}
+.kwbox::-webkit-scrollbar{width:5px;}
+.kwbox::-webkit-scrollbar-thumb{background:#D9DBE0;border-radius:3px;}
+.chip{display:inline-flex;align-items:center;gap:1px;padding:1px 3px 1px 7px;border-radius:4px;
+  background:var(--blue-l);color:var(--blue);font-size:12px;line-height:18px;max-width:100%;
+  transition:background-color .12s;}
+.chip:hover{background:#D3DFFB;}
+.chip .kt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.chip .x{width:14px;height:14px;line-height:13px;text-align:center;border-radius:3px;
+  cursor:pointer;opacity:.5;font-size:12px;flex:none;}
+.chip .x:hover{opacity:1;background:rgba(51,112,255,.16);}
+.addcond{margin-top:6px;padding-left:34px;font-size:13px;color:var(--t2);}
+.addcond:hover{color:var(--blue);}
 
 .time-row{display:flex;gap:10px;align-items:center;}
 .time-row input{flex:1;}
-.time-row .to{color:var(--t3);font-size:12px;flex:none;}
 .seg{display:flex;gap:18px;align-items:center;margin-bottom:12px;}
 .seg .radio{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t1);cursor:pointer;}
 .seg .radio input{margin:0;width:14px;height:14px;accent-color:var(--blue);cursor:pointer;}
@@ -158,10 +288,86 @@ tbody tr:hover{background:#FBFCFF;}
 .err.show{display:block;}
 input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 
-.confirm-modal{width:440px;}
-.confirm-modal .modal-bd{font-size:13px;color:var(--t2);line-height:1.7;}
+.confirm-modal{width:460px;}
+.confirm-modal .modal-bd{font-size:13px;color:var(--t2);line-height:1.75;}
+.confirm-modal .modal-bd b{color:var(--t1);font-size:15px;}
+.confirm-modal .hitnames{margin-top:8px;padding:8px 10px;background:var(--fill);
+  border-radius:6px;font-size:12px;color:var(--t2);line-height:1.7;}
+.confirm-modal .tip{margin-top:10px;font-size:12px;color:var(--t3);}
 
-.log-modal{width:780px;}
+.log-modal{width:860px;}
+
+.cond-modal{width:620px;}
+.cond-modal .modal-bd{padding:18px 22px 8px;}
+.cond-lead{font-size:12px;color:var(--t2);margin-bottom:12px;line-height:1.7;}
+.cond-lead b{color:var(--t1);font-weight:600;}
+.crd{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;background:#FAFBFC;}
+.crd-hd{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+.crd-num{width:18px;height:18px;border-radius:5px;background:#fff;border:1px solid var(--bd);
+  color:var(--t2);font-size:11px;font-weight:600;line-height:16px;text-align:center;flex:none;
+  font-variant-numeric:tabular-nums;}
+.crd-field{font-size:12px;font-weight:600;color:var(--t1);}
+.crd-join{font-size:11px;color:var(--blue);background:var(--blue-l);border-radius:4px;
+  padding:1px 6px;line-height:17px;flex:none;}
+.crd-sem{font-size:11px;color:var(--t3);margin-left:auto;}
+.crd-kws{display:flex;flex-wrap:wrap;gap:5px;}
+.dchip{font-size:12px;line-height:19px;color:var(--blue);background:var(--blue-l);
+  border-radius:4px;padding:1px 7px;word-break:break-all;overflow-wrap:anywhere;max-width:100%;}
+.crd-and{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t3);
+  margin:6px 0;letter-spacing:1px;}
+.crd-and::before,.crd-and::after{content:'';height:1px;background:#ECEEF1;flex:1;}
+.cond-note{margin-top:14px;padding:9px 11px;background:#fff;border:1px dashed var(--bd2);
+  border-radius:7px;font-size:12px;color:var(--t2);line-height:1.7;}
+.cond-note b{color:var(--t1);font-weight:600;}
+
+.rule-modal{width:600px;}
+.rule-bd{padding:4px 22px 10px;max-height:68vh;overflow:auto;}
+.rule-sec{padding:14px 0;border-bottom:1px solid #F0F1F2;}
+.rule-sec:last-child{border-bottom:none;}
+.rule-sec h4{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:8px;
+  display:flex;align-items:center;gap:7px;}
+.rule-sec h4 .rn{width:18px;height:18px;border-radius:50%;background:var(--blue-l);color:var(--blue);
+  font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.rule-sec p,.rule-sec li{font-size:12px;color:var(--t2);line-height:1.85;}
+.rule-sec ul{padding-left:18px;margin:4px 0;}
+.rule-sec li b,.rule-sec p b{color:var(--t1);font-weight:600;}
+.rule-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0 8px;}
+.rf{font-size:12px;color:var(--t1);background:var(--fill);border-radius:5px;padding:2px 8px;
+  line-height:19px;}
+.rf.blue{background:var(--blue-l);color:var(--blue);}
+.rf-arrow{color:var(--t3);font-size:12px;}
+.rule-note{font-size:12px;color:var(--t2);background:#FAFBFC;border:1px solid var(--bd);
+  border-radius:6px;padding:7px 10px;margin-top:8px;line-height:1.75;}
+.rule-state{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.rs-row{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--t2);line-height:1.75;}
+.rs-row .badge{flex:none;margin-top:2px;}
+.rs-row .rs-txt{min-width:0;}
+.rs-row .rs-txt b{color:var(--t1);font-weight:600;}
+
+.judge{margin-top:12px;border:1px solid var(--bd);border-radius:7px;background:#fff;overflow:hidden;}
+.judge summary{cursor:pointer;list-style:none;font-size:12px;color:var(--t2);padding:8px 10px;
+  user-select:none;display:flex;align-items:center;gap:6px;}
+.judge summary::-webkit-details-marker{display:none;}
+.judge summary::before{content:'▸';font-size:10px;color:var(--t3);transition:transform .15s;}
+.judge[open] summary::before{transform:rotate(90deg);}
+.judge summary:hover{color:var(--t1);background:#FAFBFC;}
+.judge summary:focus-visible{outline:2px solid rgba(51,112,255,.35);outline-offset:-2px;}
+.judge-list{padding:2px 10px 8px;border-top:1px solid #F0F1F2;}
+.j-row{display:flex;gap:7px;align-items:flex-start;padding:6px 0;font-size:12px;line-height:1.7;
+  border-bottom:1px dashed #F0F1F2;}
+.j-row:last-child{border-bottom:none;padding-bottom:2px;}
+.j-mark{flex:none;width:15px;height:15px;border-radius:50%;font-size:10px;line-height:15px;
+  text-align:center;margin-top:2px;font-weight:700;}
+.j-row.ok .j-mark{background:var(--green-l);color:#009A25;}
+.j-row.no .j-mark{background:var(--fill);color:var(--t3);}
+.j-body{min-width:0;flex:1;}
+.j-id{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--t3);margin-right:5px;}
+.j-reason{overflow-wrap:anywhere;word-break:break-word;}
+.j-row.ok .j-reason{color:var(--t2);}
+.j-row.no .j-reason{color:var(--t3);}
+.j-reason .kw{color:var(--blue);}
+.j-reason .fld{color:var(--t2);}
+.judge-empty{padding:8px 10px;font-size:12px;color:var(--t3);border-top:1px solid #F0F1F2;}
 .log-scroll{max-height:62vh;overflow:auto;}
 .log-table{width:100%;border-collapse:collapse;table-layout:fixed;}
 .log-table th{position:sticky;top:0;background:#FAFBFC;z-index:1;
@@ -170,11 +376,9 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 .log-table td{padding:10px 14px;font-size:12px;border-bottom:1px solid #F0F1F2;
   vertical-align:top;color:var(--t2);}
 .log-table tr:last-child td{border-bottom:none;}
-.c-time{width:138px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.c-time{width:142px;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .c-user{width:68px;}
-.c-cid{width:128px;}
 .c-act{width:64px;}
-.c-cid code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--t3);}
 .act-tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;line-height:18px;}
 .a-add{background:var(--green-l);color:#009A25;}
 .a-edit{background:var(--blue-l);color:var(--blue);}
@@ -187,10 +391,11 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 
 #toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:300;
   display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;}
-.toast{background:#1F2329;color:#fff;font-size:13px;padding:8px 16px;border-radius:6px;
+.toast{background:rgba(29,33,41,.94);color:#fff;font-size:13px;padding:9px 18px;border-radius:8px;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
   opacity:0;transform:translateY(-8px);transition:all .2s;}
 .toast.show{opacity:1;transform:none;}
-.toast.err{background:#C7392A;}
+.toast.err{background:rgba(199,57,42,.96);}
 
 .sim{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:24px;}
 .sim .left{padding:20px 22px;border-right:1px solid var(--bd);}
@@ -198,9 +403,9 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 .sim h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;}
 .sim h2 .tag{font-size:11px;font-weight:400;color:var(--t3);border:1px solid var(--bd);
   padding:1px 6px;border-radius:4px;}
-.sim .sub{font-size:12px;color:var(--t3);margin:6px 0 16px;}
+.sim .sub{font-size:12px;color:var(--t3);margin:6px 0 16px;line-height:1.7;}
 .sim label.sm{display:block;font-size:12px;color:var(--t2);margin-bottom:6px;}
-.sim input{width:100%;margin-bottom:14px;}
+.sim input,.sim select{width:100%;margin-bottom:14px;}
 .res-empty{font-size:13px;color:var(--t3);padding:24px 0;text-align:center;}
 .res-ok{font-size:13px;color:var(--green);margin-bottom:10px;font-weight:500;}
 .res-no{font-size:13px;color:var(--t3);}
@@ -223,51 +428,45 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 <body>
 <div class="wrap">
   <div class="page-hd">
-    <h1>关键词配置</h1>
-    <p>玩法名称或描述命中<span class="muted">「已启用」且「生效中」</span>的配置时推送审核，同一玩法只推一条。
-      新增配置默认为「待开启」，需在列表中开启后才会参与推审判定。</p>
+    <div class="hd-main">
+      <h1>关键词配置</h1>
+      <p>玩法发布后，名称或描述命中<span class="muted">「已启用」</span>配置的匹配条件即推送审核，同一玩法只推一条。</p>
+    </div>
+    <div class="hd-actions">
+      <button type="button" class="hd-link" data-reset>重置演示数据</button>
+      <button type="button" class="rule-entry" id="btnRule" data-rule><span class="q">?</span>判定规则</button>
+    </div>
   </div>
 
   <div class="card">
     <div class="toolbar">
       <div class="field">
-        <input type="text" id="fKeyword" placeholder="搜索关键词" style="width:170px">
+        <input type="text" id="fKeyword" class="search-input" placeholder="搜索关键词" style="width:190px">
       </div>
       <div class="field">
-        <label>生效日期</label>
-        <input type="date" id="fDate" style="width:160px" title="查询生效时间包含这一天的配置">
+        <label>适用发布时间<span class="qmark" tabindex="0" role="img" aria-label="适用发布时间说明" data-tip="只有在该时间及之后发布的玩法，才会进入本配置的匹配与触发范围；「不限」表示不限制玩法发布时间。">?</span></label>
+        <input type="date" id="fDate" style="width:158px" title="查询适用发布时间落在该日的配置；「不限」不参与日期筛选">
       </div>
       <div class="field">
-        <select id="fEffStatus" style="width:132px">
-          <option value="">全部生效状态</option>
-          <option value="active">生效中</option>
-          <option value="waiting">未生效</option>
-          <option value="expired">已过期</option>
-        </select>
-      </div>
-      <div class="field">
-        <select id="fEnStatus" style="width:132px">
+        <select id="fEnStatus" style="width:140px">
           <option value="">全部启用状态</option>
           <option value="on">已启用</option>
           <option value="pending">待开启</option>
           <option value="off">已关闭</option>
         </select>
       </div>
-      <button class="btn" id="btnSearch">查询</button>
-      <button class="btn" id="btnReset">重置</button>
       <div class="spacer"></div>
-      <button class="btn" id="btnLog">操作日志</button>
       <button class="btn btn-primary" id="btnNew">+ 新增配置</button>
     </div>
+    <div class="filter-hint" id="filterHint"></div>
     <table>
       <thead>
         <tr>
           <th class="col-idx">序号</th>
           <th class="col-cond">匹配条件</th>
-          <th class="col-scope">作用字段</th>
-          <th class="col-estat">生效状态</th>
+          <th class="col-trig">适用发布时间<span class="qmark" tabindex="0" role="img" aria-label="适用发布时间说明" data-tip="只有在该时间及之后发布的玩法，才会进入本配置的匹配与触发范围；「不限」表示不限制玩法发布时间。">?</span></th>
           <th class="col-enstat">启用状态</th>
-          <th class="col-time">生效时间</th>
+          <th class="col-task">影响面统计</th>
           <th class="col-op">操作</th>
         </tr>
       </thead>
@@ -276,8 +475,8 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
     <div class="pager" id="pager" style="display:none">
       <span id="pageInfo"></span>
       <div class="btns">
-        <button class="btn" id="prevPage">上一页</button>
-        <button class="btn" id="nextPage">下一页</button>
+        <button class="btn" id="prevPage">‹ 上一页</button>
+        <button class="btn" id="nextPage">下一页 ›</button>
       </div>
     </div>
   </div>
@@ -285,62 +484,56 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   <div class="card sim">
     <div class="left">
       <h2>推审判定 <span class="tag">调试</span></h2>
-      <p class="sub">输入玩法信息，验证命中规则与合并结果。</p>
+      <p class="sub">输入玩法信息，验证「发布时间 + 匹配条件」的命中与合并结果。</p>
+      <label class="sm">从样本池选一条</label>
+      <select id="simPick"></select>
       <label class="sm">玩法名称</label>
       <input type="text" id="simName" placeholder="例如：双十二抽奖大转盘">
       <label class="sm">玩法描述</label>
       <input type="text" id="simDesc" placeholder="例如：限时秒杀，参与即得代金券">
-      <button class="btn btn-primary" id="btnSim" style="width:100%">模拟提交</button>
+      <label class="sm">发布时间</label>
+      <input type="datetime-local" id="simPub">
+      <button class="btn btn-primary" id="btnSim" style="width:100%">模拟发布</button>
     </div>
     <div class="right" id="simResult">
-      <div class="res-empty">填写玩法信息后点击模拟提交</div>
+      <div class="res-empty">填写玩法信息后点击模拟发布</div>
     </div>
   </div>
 </div>
 
 <div class="mask" id="editMask">
-  <div class="modal">
+  <div class="modal edit-modal">
     <div class="modal-hd">
       <h3 id="editTitle">新增关键词配置</h3>
       <div class="close" data-close="editMask">×</div>
     </div>
     <div class="modal-bd">
+      <div class="edit-warn" id="editWarn">当前配置为「已启用」，保存后将自动转为「已关闭」，需重新统计并确认开启。</div>
       <div class="form-item">
-        <label class="lb">匹配条件<span class="req">*</span></label>
+        <div class="lb-row">
+          <label class="lb">匹配条件<span class="req">*</span></label>
+          <span class="kw-count" id="kwCount">0 / 200 个词</span>
+        </div>
         <div class="condbox">
-          <div class="condrow">
-            <select id="fieldScope">
-              <option value="both">玩法名称或描述</option>
-              <option value="name">仅玩法名称</option>
-              <option value="desc">仅描述</option>
-            </select>
-            <div class="fixed">包含</div>
-            <div class="kwbox" id="kwBox">
-              <input type="text" id="kwInput" placeholder="回车或逗号添加">
-            </div>
-          </div>
+          <div id="condList"></div>
+          <button type="button" class="btn-text addcond" id="btnAddCond">+ 添加条件</button>
         </div>
-        <div class="kw-meta">
-          <span id="kwCount">0 个词</span>
-          <span>单条最多 200 个词，每个词不超过 50 字</span>
-        </div>
+        <div class="hint" id="condHint">多行条件需同时满足；同一行按「包含任一 / 包含全部」判断。回车、逗号、顿号或粘贴批量添加，合计上限 200 词。</div>
         <div class="err" id="errKw">请至少添加一个关键词</div>
       </div>
       <div class="form-item">
-        <label class="lb">生效时间</label>
-        <div class="seg" role="radiogroup" aria-label="生效时间模式">
-          <label class="radio"><input type="radio" name="timeMode" id="tmAlways" value="always" checked><span>始终生效</span></label>
-          <label class="radio"><input type="radio" name="timeMode" id="tmFixed" value="fixed"><span>定时生效</span></label>
+        <label class="lb">适用发布时间<span class="req">*</span><span class="qmark tl" tabindex="0" role="img" aria-label="适用发布时间说明" data-tip="只有在该时间及之后发布的玩法，才会进入本配置的匹配与触发范围；「不限」表示不限制玩法发布时间。">?</span></label>
+        <div class="seg" role="radiogroup" aria-label="适用发布时间">
+          <label class="radio"><input type="radio" name="trigMode" id="tmAny" value="any" checked><span>不限</span></label>
+          <label class="radio"><input type="radio" name="trigMode" id="tmAfter" value="after"><span>指定时间</span></label>
         </div>
-        <div class="time-fixed" id="timeFixed">
+        <div class="time-fixed" id="trigFixed">
           <div class="time-row">
-            <input type="datetime-local" id="startAt">
-            <span class="to">至</span>
-            <input type="datetime-local" id="endAt">
+            <input type="datetime-local" id="trigAt">
           </div>
-          <div class="hint">精确到分钟，结束时间需晚于开始时间</div>
-          <div class="err" id="errTime">请填写完整的生效时间</div>
+          <div class="err" id="errTrig">请选择适用发布时间</div>
         </div>
+        <div class="hint" id="trigHint">不限：回扫所有时段内发布的玩法，统计量较大</div>
       </div>
     </div>
     <div class="modal-ft">
@@ -367,7 +560,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 <div class="mask" id="logMask">
   <div class="modal log-modal">
     <div class="modal-hd">
-      <h3>操作日志</h3>
+      <h3 id="logTitle">操作日志</h3>
       <div class="close" data-close="logMask">×</div>
     </div>
     <div class="log-scroll" id="logBody"></div>
@@ -377,11 +570,75 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   </div>
 </div>
 
+<div class="mask" id="condMask">
+  <div class="modal cond-modal">
+    <div class="modal-hd">
+      <h3 id="condTitle">匹配条件</h3>
+      <div class="close" data-close="condMask">×</div>
+    </div>
+    <div class="modal-bd" id="condBody"></div>
+    <div class="modal-ft">
+      <button class="btn" id="condEdit">编辑此配置</button>
+      <button class="btn" data-close="condMask">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="ruleMask">
+  <div class="modal rule-modal">
+    <div class="modal-hd">
+      <h3>判定规则</h3>
+      <div class="close" data-close="ruleMask">×</div>
+    </div>
+    <div class="rule-bd">
+      <div class="rule-sec">
+        <h4><span class="rn">1</span>一条配置什么时候参与推审判定？</h4>
+        <div class="rule-flow">
+          <span class="rf blue">启用状态为「已启用」</span>
+          <span class="rf-arrow">→</span>
+          <span class="rf">发布时间符合适用范围</span>
+          <span class="rf-arrow">→</span>
+          <span class="rf">命中匹配条件</span>
+          <span class="rf-arrow">→</span>
+          <span class="rf blue">推送审核</span>
+        </div>
+        <p>三步都满足才算命中；「待开启」「已关闭」不参与判定。</p>
+        <ul>
+          <li><b>适用发布时间</b>：「不限」不限制玩法发布时间；「指定时间」要求玩法发布时间 <b>≥</b> 该时间点（精确到分钟，含等于），即只有该时间及之后发布的玩法才适用本配置。</li>
+          <li><b>匹配条件</b>：多行之间为「且」，需全部满足；同一行「包含任一」命中任意一个词即可，「包含全部」需命中该行全部关键词。</li>
+        </ul>
+      </div>
+      <div class="rule-sec">
+        <h4><span class="rn">2</span>多条配置之间是什么关系？</h4>
+        <p>已启用的配置之间为<b>「或」</b>：玩法只要命中任意一条已启用配置，就会推送审核。</p>
+        <div class="rule-note">同一玩法同时命中多条配置或多个关键词时，<b>只合并推送 1 条审核单</b>，命中明细合并附上，不会重复推送。</div>
+      </div>
+      <div class="rule-sec">
+        <h4><span class="rn">3</span>状态和操作之间怎么流转？</h4>
+        <div class="rule-state">
+          <div class="rs-row"><span class="badge b-orange"><i class="bdot"></i>待开启</span><span class="rs-txt">新保存的配置；等<b>影响面统计完成</b>后，点击「开启」并确认影响玩法数，才会变为已启用。</span></div>
+          <div class="rs-row"><span class="badge b-blue"><i class="bdot"></i>已启用</span><span class="rs-txt">正在参与推审判定；点「关闭」需二次确认；<b>编辑并保存会自动转为已关闭</b>，并重新统计，需重新确认开启。</span></div>
+          <div class="rs-row"><span class="badge b-gray"><i class="bdot"></i>已关闭</span><span class="rs-txt">不参与推审判定；可重新开启或删除。关闭或编辑不影响<b>已推送</b>的审核单。</span></div>
+        </div>
+        <div class="rule-note">删除仅对「待开启 / 已关闭」开放；已启用的配置需先关闭。</div>
+      </div>
+      <div class="rule-sec">
+        <h4><span class="rn">4</span>影响面统计的口径是什么？</h4>
+        <p>每次<b>保存 / 编辑</b>后自动重跑：用当前规则回扫样本池，统计当前会命中的玩法数，<b>不代表未来的推审量</b>；统计完成前不能开启。开启确认框中的影响玩法数即取自这里。</p>
+        <p>筛选区的「适用发布时间」按单日筛选时，只匹配<b>「指定时间」</b>落在该日的配置，<b>不含「不限」</b>。</p>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" data-close="ruleMask">关闭</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
-const KEY = 'kw_config_v3';
-const LOG_KEY = 'kw_log_v3';
+const KEY = 'kw_config_v4';
+const LOG_KEY = 'kw_log_v4';
 const ME = '李四';
 const MAX_KW = 200, MAX_LEN = 50;
 const DAY = 86400000;
@@ -399,14 +656,6 @@ function toInput(d){
     + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
 function parse(s){ return s ? new Date(String(s).replace(' ', 'T')) : null; }
-function timeModeOf(c){ return c.time_mode || (c.start_at && c.end_at ? 'fixed' : 'always'); }
-function startMs(c){ return timeModeOf(c) === 'always' ? -Infinity : parse(c.start_at).getTime(); }
-function endMs(c){ return timeModeOf(c) === 'always' ? Infinity : parse(c.end_at).getTime(); }
-function timeText(c, rich){
-  if(timeModeOf(c) === 'always') return rich ? '<span class="tm-always">始终生效</span>' : '始终生效';
-  const mid = rich ? '<span class="sep">至</span>' : ' 至 ';
-  return esc(c.start_at) + mid + esc(c.end_at);
-}
 function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
 function esc(s){
   return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -422,69 +671,171 @@ function normalize(s){
   return out.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+/* ---------- 模拟玩法池（真实环境为玩法库全量） ---------- */
+const POOL = [
+  {id:'P001', name:'双十一预售抽奖大转盘', desc:'全场五折起，参与抽奖赢 iPhone', published_at:'2026-11-01 10:00'},
+  {id:'P002', name:'618 预售狂欢',       desc:'定金膨胀，瓜分红包雨',         published_at:'2026-05-25 10:00'},
+  {id:'P003', name:'新人专享免费领',     desc:'注册即得代金券，免费抽奖一次', published_at:'2026-03-12 09:30'},
+  {id:'P004', name:'限时秒杀专场',       desc:'整点开抢，手慢无',             published_at:'2026-12-05 20:00'},
+  {id:'P005', name:'锦鲤抽奖活动',       desc:'转发好友，免费参与',           published_at:'2026-12-06 11:00'},
+  {id:'P006', name:'双十二大促',         desc:'满减叠加，返现代金券',         published_at:'2026-12-08 10:00'},
+  {id:'P007', name:'会员日福利',         desc:'积分兑换红包雨',               published_at:'2026-12-09 09:00'},
+  {id:'P008', name:'618 预售第二波',     desc:'尾款立减，限时秒杀',           published_at:'2026-06-01 10:00'},
+  {id:'P009', name:'春节瓜分十亿',       desc:'集福卡，瓜分现金',             published_at:'2026-02-01 10:00'},
+  {id:'P010', name:'开学季促销',         desc:'学生认证享免费礼品',           published_at:'2026-08-25 10:00'},
+  {id:'P011', name:'双十一超级红包雨',   desc:'整点瓜分，限时三小时',         published_at:'2026-11-10 20:00'},
+  {id:'P012', name:'免费试用中心',       desc:'申请即得，限时限量',           published_at:'2026-12-10 10:00'},
+  {id:'P013', name:'品牌清仓返现',       desc:'下单返现 5%',                  published_at:'2026-12-11 10:00'},
+  {id:'P014', name:'直播抽奖夜',         desc:'边看边抽，锦鲤免单',           published_at:'2026-12-12 19:00'},
+  {id:'P015', name:'年终盛典预热',       desc:'关注领券，锁定 0 元购',        published_at:'2026-12-15 10:00'},
+  {id:'P016', name:'年货节预售',         desc:'定金锁库存，限时特惠',         published_at:'2027-01-05 10:00'},
+  {id:'P017', name:'平台新规公告',       desc:'关于运费调整的说明',           published_at:'2026-12-07 15:00'},
+  {id:'P018', name:'玩法规则更新',       desc:'抽奖概率与奖品说明',           published_at:'2026-12-08 16:30'},
+  {id:'P019', name:'618 狂欢返场',       desc:'限时秒杀，瓜分红包雨',         published_at:'2026-06-18 10:00'},
+  {id:'P020', name:'双十一晚会互动',     desc:'扫码抽奖，免费领周边',         published_at:'2026-11-11 21:00'}
+];
+
 const SCOPE_LABEL = {both:'玩法名称或描述', name:'仅玩法名称', desc:'仅描述'};
+const SCOPE_SHORT = {both:'名称或描述', name:'名称', desc:'描述'};
+const SCOPE_FIELD = {both:'名称/描述', name:'名称', desc:'描述'};
 
 const EN_LABEL = {pending:'待开启', on:'已启用', off:'已关闭'};
 const EN_CLS   = {pending:'b-orange', on:'b-blue', off:'b-gray'};
-const EN_TIP   = {pending:'新增后尚未开启', on:'正在参与推审判定', off:'已手动关闭'};
+const EN_TIP   = {pending:'尚未开启，统计完成后可开启', on:'正在参与推审判定', off:'不参与推审判定，可重新开启'};
 
-function timeStateOf(c){
-  const now = Date.now();
-  const s = startMs(c);
-  const e = endMs(c);
-  if(now < s) return {key:'waiting', label:'未生效', cls:'b-orange', tip:'开始时间未到'};
-  if(now >= e) return {key:'expired', label:'已过期', cls:'b-gray', tip:'结束时间已过'};
-  return {key:'active', label:'生效中', cls:'b-green',
-          tip: timeModeOf(c) === 'always' ? '始终生效' : ''};
-}
-function isLive(c){
-  return c.enabled_state === 'on' && timeStateOf(c).key === 'active';
+function trigText(c, rich){
+  if(c.trigger_mode === 'any') return rich ? '<span class="trig-any">不限</span>' : '不限';
+  if(!c.trigger_at) return rich ? '<span class="trig-any">不限</span>' : '不限';
+  const t = esc(c.trigger_at);
+  return rich ? '<span>' + t + '</span><span class="trig-aft"> 之后发布</span>' : t + ' 之后发布';
 }
 
+/* ---------- 匹配 ---------- */
+function fieldHas(scope, play, nk){
+  const n = normalize(play.name), d = normalize(play.desc);
+  if(scope === 'name') return n.includes(nk);
+  if(scope === 'desc') return d.includes(nk);
+  return n.includes(nk) || d.includes(nk);
+}
+function triggerOk(c, play){
+  if(c.trigger_mode !== 'after') return true;
+  if(!c.trigger_at) return false;
+  return parse(play.published_at).getTime() >= parse(c.trigger_at).getTime();
+}
+function matchHits(c, play){
+  const out = [];
+  const rows = (c.conditions || []).filter(r => r.keywords && r.keywords.length);
+  if(!rows.length) return out;
+  for(const r of rows){
+    const hitKws = r.keywords.filter(k => fieldHas(r.field_scope, play, normalize(k)));
+    if(!hitKws.length) return [];
+    if(r.join === 'and' && hitKws.length !== r.keywords.length) return [];
+    hitKws.forEach(k => out.push({field: SCOPE_SHORT[r.field_scope], scope: r.field_scope, keyword: k}));
+  }
+  return out;
+}
+function configHit(c, play){
+  return triggerOk(c, play) && matchHits(c, play).length > 0;
+}
+function isLive(c){ return c.enabled_state === 'on'; }
+
+/* ---------- 存储 ---------- */
 let db = [];
 let logs = [];
 let editingId = null;
-let draftKeywords = [];
+let draftConds = [];
 let page = 1;
 const PAGE_SIZE = 8;
-let filters = {kw:'', date:'', effStatus:'', enStatus:''};
+let filters = {kw:'', date:'', enStatus:''};
+let taskSeq = 0;
 
 function seed(){
-  const now = new Date();
-  now.setSeconds(0,0);
-  return [
-    {id:'KW2026120101', field_scope:'both', keywords:['抽奖','免费','锦鲤'],
-     time_mode:'fixed', start_at:fmt(addDays(now,-1)), end_at:fmt(addDays(now,30)), enabled_state:'on',
+  const now = new Date(); now.setSeconds(0,0);
+  const list = [
+    {id:'KW2026120101',
+     conditions:[{field_scope:'both', join:'or', keywords:['抽奖','免费','锦鲤']}],
+     trigger_mode:'any', trigger_at:null, enabled_state:'on',
      created_by:'张三', created_at:fmt(addDays(now,-1))},
-    {id:'KW2026120102', field_scope:'name', keywords:['秒杀','限时','0元购'],
-     time_mode:'fixed', start_at:fmt(addDays(now,2)), end_at:fmt(addDays(now,20)), enabled_state:'on',
+    {id:'KW2026120102',
+     conditions:[{field_scope:'name', join:'or', keywords:['秒杀','限时']}],
+     trigger_mode:'after', trigger_at:fmt(addDays(now,-7)), enabled_state:'on',
      created_by:'张三', created_at:fmt(addDays(now,-2))},
-    {id:'KW2026120103', field_scope:'desc', keywords:['代金券','返现'],
-     time_mode:'fixed', start_at:fmt(addDays(now,-40)), end_at:fmt(addDays(now,-10)), enabled_state:'off',
+    {id:'KW2026120103',
+     conditions:[{field_scope:'desc', join:'or', keywords:['代金券','返现']}],
+     trigger_mode:'any', trigger_at:null, enabled_state:'off',
      created_by:'王五', created_at:fmt(addDays(now,-5))},
-    {id:'KW2026120104', field_scope:'both', keywords:['红包雨','瓜分'],
-     time_mode:'fixed', start_at:fmt(addDays(now,-2)), end_at:fmt(addDays(now,15)), enabled_state:'pending',
+    {id:'KW2026120104',
+     conditions:[{field_scope:'both', join:'or', keywords:['红包雨','瓜分']}],
+     trigger_mode:'any', trigger_at:null, enabled_state:'pending',
      created_by:'李四', created_at:fmt(addDays(now,-6))},
-    {id:'KW2026120105', field_scope:'both', keywords:['通用','兜底'],
-     time_mode:'always', start_at:null, end_at:null, enabled_state:'on',
+    {id:'KW2026120105',
+     conditions:[{field_scope:'name', join:'and', keywords:['618','预售']}],
+     trigger_mode:'any', trigger_at:null, enabled_state:'on',
      created_by:'李四', created_at:fmt(addDays(now,-3))}
   ];
+  list.forEach(c => {
+    const found = POOL.filter(p => configHit(c, p));
+    c.task = {status:'done', count:found.length, matched:found.map(p=>p.id),
+              token:++taskSeq, started_at:fmt(now), finished_at:fmt(now)};
+  });
+  return list;
 }
+/* 部分浏览器在 file:// 下禁用本地存储，统一通过 try/catch 访问，失败时内存内照常使用 */
+function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function storeSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+
+const SCOPES_OK = {both:1, name:1, desc:1};
+
 function load(){
+  let parsed = null;
   try{
-    const raw = localStorage.getItem(KEY);
-    db = raw ? JSON.parse(raw) : seed();
-  }catch(e){ db = seed(); }
+    let raw = storeGet(KEY);
+    if(!raw) raw = storeGet('kw_config_v3');   /* 兼容 v3 数据 */
+    if(raw) parsed = JSON.parse(raw);
+  }catch(e){ parsed = null; }
+  /* 存储不可用 / 数据损坏 / 空数组时，回退到内置演示数据并写回 */
+  const valid = Array.isArray(parsed)
+    ? parsed.filter(c => c && typeof c === 'object' && typeof c.id === 'string' && c.id)
+    : [];
+  if(valid.length){
+    db = valid;
+  }else{
+    db = seed();
+    saveDb();
+  }
   db.forEach(c => {
-    if(!c.enabled_state) c.enabled_state = 'on';
-    if(!c.time_mode) c.time_mode = (c.start_at && c.end_at) ? 'fixed' : 'always';
+    /* 兼容 v3 单组关键词结构 */
+    if(!c.conditions && c.keywords){
+      c.conditions = [{field_scope: c.field_scope || 'both', join: 'or', keywords: c.keywords.slice()}];
+      delete c.keywords; delete c.field_scope;
+      c.trigger_mode = 'any'; c.trigger_at = null;
+    }
+    /* 规范化条件行，避免脏数据导致列表/条件弹窗渲染时报错 */
+    if(Array.isArray(c.conditions)){
+      c.conditions = c.conditions
+        .filter(r => r && typeof r === 'object')
+        .map(r => ({
+          field_scope: SCOPES_OK[r.field_scope] ? r.field_scope : 'both',
+          join: r.join === 'and' ? 'and' : 'or',
+          keywords: Array.isArray(r.keywords) ? r.keywords.filter(k => typeof k === 'string' && k) : []
+        }));
+    }
+    if(!Array.isArray(c.conditions) || !c.conditions.length){
+      c.conditions = [{field_scope:'both', join:'or', keywords:[]}];
+    }
+    if(!c.enabled_state || !EN_LABEL[c.enabled_state]) c.enabled_state = 'off';
+    if(!c.trigger_mode) c.trigger_mode = 'any';
+    if(!c.task) c.task = {status:'running', count:null, matched:[], token:++taskSeq};
   });
   try{
-    logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+    let rawLog = storeGet(LOG_KEY);
+    if(!rawLog) rawLog = storeGet('kw_log_v3');  /* 兼容 v3 日志 */
+    const parsedLog = rawLog ? JSON.parse(rawLog) : [];
+    logs = Array.isArray(parsedLog) ? parsedLog.filter(l => l && typeof l === 'object') : [];
   }catch(e){ logs = []; }
 }
-function saveDb(){ localStorage.setItem(KEY, JSON.stringify(db)); }
-function saveLogs(){ localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 300))); }
+function saveDb(){ return storeSet(KEY, JSON.stringify(db)); }
+function saveLogs(){ return storeSet(LOG_KEY, JSON.stringify(logs.slice(0, 500))); }
 
 function pushLog(action, cfg, detail){
   logs.unshift({
@@ -507,18 +858,140 @@ function nextId(){
   return base + pad(max + 1);
 }
 
+/* ---------- 影响面统计任务 ---------- */
+function startTask(cfg, delay){
+  const token = ++taskSeq;
+  cfg.task = {status:'running', count:null, matched:[], token, started_at: fmt(new Date())};
+  saveDb();
+  setTimeout(() => {
+    const cur = db.find(x => x.id === cfg.id);
+    if(!cur || !cur.task || cur.task.token !== token) return;
+    const found = POOL.filter(p => configHit(cur, p));
+    cur.task = {status:'done', count:found.length, matched:found.map(p=>p.id),
+                token, started_at: cur.task.started_at, finished_at: fmt(new Date())};
+    saveDb();
+    render();
+    toast('影响面统计完成：' + found.length + ' 个玩法');
+  }, delay || (800 + Math.random() * 900));
+}
+
+/* ---------- 列表 ---------- */
 function filtered(){
   const q = normalize(filters.kw);
-  const dayStart = filters.date ? new Date(filters.date + 'T00:00').getTime() : null;
-  const dayEnd = dayStart === null ? null : dayStart + DAY;
   return db.filter(c => {
-    if(q && !c.keywords.some(k => normalize(k).includes(q))) return false;
-    if(filters.effStatus && timeStateOf(c).key !== filters.effStatus) return false;
+    if(q){
+      const hit = (c.conditions || []).some(r => (r.keywords || []).some(k => normalize(k).includes(q)));
+      if(!hit) return false;
+    }
     if(filters.enStatus && c.enabled_state !== filters.enStatus) return false;
-    const s = startMs(c), e = endMs(c);
-    if(dayStart !== null && !(s < dayEnd && e > dayStart)) return false;
+    if(filters.date){
+      if(c.trigger_mode !== 'after' || !c.trigger_at) return false;
+      if(String(c.trigger_at).slice(0, 10) !== filters.date) return false;
+    }
     return true;
   }).sort((a,b) => parse(b.created_at) - parse(a.created_at));
+}
+
+/* 行内「任一/全部」判定 & 条件摘要 */
+function rowHit(r, play){
+  const hit = r.keywords.filter(k => fieldHas(r.field_scope, play, normalize(k)));
+  if(!hit.length) return false;
+  return r.join !== 'and' || hit.length === r.keywords.length;
+}
+function condRows(c){
+  return (c.conditions || []).filter(r => r.keywords && r.keywords.length);
+}
+function joinLabel(r){ return r.join === 'and' ? '包含全部' : '包含任一'; }
+function joinShort(r){ return r.join === 'and' ? '含全部' : '含任一'; }
+
+function condSummaryHTML(c){
+  const rows = condRows(c);
+  if(!rows.length) return '<div class="c-empty">无条件</div>';
+  const truncated = rows.length > 2 || rows.slice(0, 2).some(r => r.keywords.length > 4);
+  let html = rows.slice(0, 2).map((r, i) => {
+    const shown = r.keywords.slice(0, 4);
+    const rest = r.keywords.length - shown.length;
+    const kws = shown.map(k => '<span class="c-kw">' + esc(k) + '</span>').join('');
+    return '<div class="c-row">'
+      + (i > 0 ? '<span class="c-and">且</span>' : '')
+      + '<span class="c-fld">' + SCOPE_SHORT[r.field_scope] + '</span>'
+      + '<span class="c-rel">' + joinShort(r) + '</span>'
+      + '<span class="c-kws">' + kws + '</span>'
+      + (rest > 0 ? '<span class="c-kw-more">+' + rest + '</span>' : '')
+      + '</div>';
+  }).join('');
+  if(truncated){
+    html += '<button type="button" class="c-more" data-cond="' + esc(c.id) + '">'
+      + '<span>查看全部</span>'
+      + '<svg class="c-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.75L6.75 5 3.5 8.25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + '</button>';
+  }
+  return html;
+}
+
+function condDetailHTML(c){
+  const rows = condRows(c);
+  if(!rows.length){
+    return '<div class="empty"><div class="big">无条件</div>该配置没有有效条件行</div>';
+  }
+  let html = '<div class="cond-lead">以下 <b>' + rows.length + '</b> 行条件需同时满足（且），玩法才命中这条配置。</div>';
+  rows.forEach((r, i) => {
+    if(i > 0) html += '<div class="crd-and">且</div>';
+    html += '<div class="crd">'
+      + '<div class="crd-hd">'
+      + '<span class="crd-num">' + (i + 1) + '</span>'
+      + '<span class="crd-field">' + SCOPE_LABEL[r.field_scope] + '</span>'
+      + '<span class="crd-join">' + joinLabel(r) + '</span>'
+      + '<span class="crd-sem">' + (r.join === 'and' ? '需命中本行全部关键词' : '命中任一关键词即满足本行') + '</span>'
+      + '</div>'
+      + '<div class="crd-kws">' + r.keywords.map(k => '<span class="dchip">' + esc(k) + '</span>').join('') + '</div>'
+      + '</div>';
+  });
+  const timeNote = (c.trigger_mode === 'after' && c.trigger_at)
+    ? '玩法发布时间需 <b>≥ ' + esc(c.trigger_at) + '</b>'
+    : '玩法发布时间 <b>不限</b>';
+  html += '<div class="cond-note">开启后，' + timeNote + '，且满足以上全部条件，才会命中并推送审核；待开启、已关闭不参与判定。</div>';
+  return html;
+}
+
+let condCfgId = null;
+function openCondDetail(id){
+  const c = db.find(x => x.id === id);
+  if(!c){ toast('配置不存在', true); return; }
+  condCfgId = id;
+  $('#condTitle').textContent = '匹配条件 · ' + c.id;
+  $('#condBody').innerHTML = condDetailHTML(c);
+  $('#condMask').classList.add('show');
+}
+function openRule(){ $('#ruleMask').classList.add('show'); }
+
+function resetDemo(){
+  confirmDialog({
+    title: '重置演示数据',
+    body: '将清空当前全部配置与操作日志，并恢复 5 条演示配置。',
+    okText: '确认重置',
+    danger: true,
+    onOk: () => {
+      db = seed();
+      logs = [];
+      saveDb(); saveLogs();
+      clearFilters();
+      page = 1;
+      render();
+      toast('已恢复演示数据');
+    }
+  });
+}
+
+function taskCellHTML(c){
+  if(!c.task || c.task.status === 'running'){
+    const hint = (c.enabled_state || 'pending') === 'on' ? '统计中…' : '统计中，完成后可开启';
+    return '<span class="badge b-blue"><i class="spin"></i>进行中</span>'
+      + '<div class="task-n">' + hint + '</div>';
+  }
+  return '<span class="badge b-green"><i class="bdot"></i>已完成</span>'
+    + '<div class="task-n' + (c.task.count === 0 ? ' zero' : '') + '">'
+    + c.task.count + ' 个玩法</div>';
 }
 
 function render(){
@@ -530,38 +1003,48 @@ function render(){
   const slice = list.slice(start, start + PAGE_SIZE);
   const tbody = $('#tbody');
 
+  const fHint = $('#filterHint');
+  if(filters.date){
+    fHint.innerHTML = '<i class="fh-dot">i</i><span>仅显示「指定时间」为 <b>' + esc(filters.date)
+      + '</b> 的配置；「不限」不参与日期筛选</span>';
+    fHint.classList.add('show');
+  } else {
+    fHint.innerHTML = '';
+    fHint.classList.remove('show');
+  }
+
   if(slice.length === 0){
-    const hasFilter = filters.kw || filters.date || filters.effStatus || filters.enStatus;
-    tbody.innerHTML = '<tr><td colspan="7"><div class="empty">'
+    const hasFilter = filters.kw || filters.date || filters.enStatus;
+    const ico = hasFilter
+      ? '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="9" width="30" height="34" rx="4" stroke="#C9CDD4" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M17 19h11M17 26h7" stroke="#C9CDD4" stroke-width="1.8" stroke-linecap="round"/><circle cx="34" cy="31" r="9" stroke="#98A0AA" stroke-width="2.2"/><path d="M41 38l6.5 6.5" stroke="#98A0AA" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      : '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="9" width="38" height="34" rx="4" stroke="#C9CDD4" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M15 19h22M15 26h14" stroke="#C9CDD4" stroke-width="1.8" stroke-linecap="round"/><path d="M26 33v8M22 37l4 4 4-4" stroke="#98A0AA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">' + ico
       + '<div class="big">' + (hasFilter ? '没有符合条件的配置' : '还没有关键词配置') + '</div>'
-      + (hasFilter ? '试试调整筛选条件或点击重置' : '点击右上角「新增配置」创建第一条')
+      + (hasFilter ? '试试调整筛选条件'
+          : '点击右上角「新增配置」创建第一条，或 <button type="button" class="empty-link" data-reset>恢复演示数据</button>')
       + '</div></td></tr>';
     $('#pager').style.display = 'none';
     return;
   }
 
   tbody.innerHTML = slice.map((c, i) => {
-    const ts = timeStateOf(c);
     const es = c.enabled_state || 'pending';
-    const shown = c.keywords.slice(0, 3);
-    const rest = c.keywords.length - shown.length;
-    const all = c.keywords.join('、');
+    const running = !c.task || c.task.status === 'running';
     return '<tr data-id="' + c.id + '">'
       + '<td><span class="idx-num">' + (start + i + 1) + '</span></td>'
-      + '<td><div class="chips"><span class="op-pre">包含</span>'
-      + shown.map(k => '<span class="chip" title="' + esc(k) + '">' + esc(k) + '</span>').join('')
-      + (rest > 0 ? '<span class="chip-num" title="' + esc(all) + '">+' + rest + '</span>' : '')
-      + '</div></td>'
-      + '<td style="color:var(--t2)">' + SCOPE_LABEL[c.field_scope] + '</td>'
-      + '<td><span class="badge ' + ts.cls + '" title="' + ts.tip + '">'
-      + '<i class="bdot"></i>' + ts.label + '</span></td>'
+      + '<td>' + condSummaryHTML(c) + '</td>'
+      + '<td><div class="tm-line">' + trigText(c, true) + '</div></td>'
       + '<td><span class="badge ' + EN_CLS[es] + '" title="' + EN_TIP[es] + '">'
       + '<i class="bdot"></i>' + EN_LABEL[es] + '</span></td>'
-      + '<td><div class="tm-line">' + timeText(c, true) + '</div></td>'
+      + '<td>' + taskCellHTML(c) + '</td>'
       + '<td class="op-cell">'
       + '<button class="btn-text" data-edit="' + c.id + '">编辑</button>'
-      + '<button class="btn-text" data-toggle="' + c.id + '">' + (es === 'on' ? '关闭' : '开启') + '</button>'
+      + (es === 'on'
+          ? '<button class="btn-text" data-toggle="' + c.id + '">关闭</button>'
+          : '<button class="btn-text' + (running ? ' is-disabled' : '') + '" data-toggle="' + c.id + '"'
+            + (running ? ' aria-disabled="true" title="影响面统计中，请稍候"' : '') + '>开启</button>')
       + (es === 'on' ? '' : '<button class="btn-text danger" data-del="' + c.id + '">删除</button>')
+      + '<button class="btn-text" data-log="' + c.id + '">日志</button>'
       + '</td>'
       + '</tr>';
   }).join('');
@@ -573,20 +1056,19 @@ function render(){
 }
 
 document.addEventListener('click', e => {
-  const t = e.target;
+  const t = e.target.closest && e.target.closest('[data-edit],[data-toggle],[data-del],[data-log],[data-close],[data-cond],[data-rule],[data-reset]');
+  if(!t) return;
   if(t.dataset.edit) openEdit(t.dataset.edit);
   else if(t.dataset.toggle) toggleEnable(t.dataset.toggle);
   else if(t.dataset.del) askDelete(t.dataset.del);
+  else if(t.dataset.log) openLogs(t.dataset.log);
   else if(t.dataset.close) closeMask(t.dataset.close);
+  else if(t.dataset.cond) openCondDetail(t.dataset.cond);
+  else if(t.hasAttribute('data-rule')) openRule();
+  else if(t.hasAttribute('data-reset')) resetDemo();
 });
 
 function closeMask(id){ $('#' + id).classList.remove('show'); }
-
-$$('.mask').forEach(m => {
-  m.addEventListener('mousedown', e => {
-    if(e.target === m) m.classList.remove('show');
-  });
-});
 
 let pendingConfirm = null;
 function confirmDialog(opts){
@@ -614,169 +1096,245 @@ function toast(msg, isErr){
   setTimeout(() => {
     el.classList.remove('show');
     setTimeout(() => el.remove(), 220);
-  }, 2200);
+  }, 2400);
 }
 
-function clearTimeErr(){
-  $('#errTime').classList.remove('show');
-  $('#startAt').classList.remove('inp-err');
-  $('#endAt').classList.remove('inp-err');
-}
-function setTimeErr(msg, which){
-  $('#errTime').textContent = msg;
-  $('#errTime').classList.add('show');
-  $('#startAt').classList.toggle('inp-err', which === 'start' || which === 'both');
-  $('#endAt').classList.toggle('inp-err', which === 'end' || which === 'both');
-  const el = (which === 'end') ? $('#endAt') : $('#startAt');
-  el.focus();
-}
-function onTimeInput(){
-  $('#startAt').classList.remove('inp-err');
-  $('#endAt').classList.remove('inp-err');
-  if($('#startAt').value && $('#endAt').value) $('#errTime').classList.remove('show');
-}
-$('#startAt').addEventListener('input', onTimeInput);
-$('#endAt').addEventListener('input', onTimeInput);
-
-function syncTimeMode(){
-  const fixed = $('#tmFixed').checked;
-  $('#timeFixed').classList.toggle('show', fixed);
-  if(!fixed){
-    clearTimeErr();
-    [$('#startAt'), $('#endAt')].forEach(el => {
-      if(document.activeElement === el) el.blur();
-    });
-  }
-}
-$$('input[name="timeMode"]').forEach(r => r.addEventListener('change', syncTimeMode));
-
-function openEdit(id){
-  editingId = id || null;
-  const isEdit = !!id;
-  const c = isEdit ? db.find(x => x.id === id) : null;
-
-  $('#editTitle').textContent = isEdit ? '编辑关键词配置' : '新增关键词配置';
-  $('#fieldScope').value = c ? c.field_scope : 'both';
-  draftKeywords = c ? c.keywords.slice() : [];
-  $('#kwInput').value = '';
-
-  const mode = c ? timeModeOf(c) : 'always';
-  $('#tmAlways').checked = mode === 'always';
-  $('#tmFixed').checked  = mode === 'fixed';
-  if(c && mode === 'fixed'){
-    $('#startAt').value = toInput(parse(c.start_at));
-    $('#endAt').value = toInput(parse(c.end_at));
-  } else {
-    $('#startAt').value = '';
-    $('#endAt').value = '';
-  }
-  $('#errKw').classList.remove('show');
-  clearTimeErr();
-  syncTimeMode();
-  renderChips();
-
-  $('#editMask').classList.add('show');
-  setTimeout(() => $('#kwInput').focus(), 60);
+/* ---------- 弹窗：条件行 ---------- */
+function focusRowInput(row){
+  const el = document.querySelector('.kwinput[data-row="' + row + '"]');
+  if(el) el.focus();
 }
 
-function renderChips(){
-  const box = $('#kwBox');
-  box.querySelectorAll('.chip').forEach(n => n.remove());
-  const input = $('#kwInput');
-  const frag = document.createDocumentFragment();
-  draftKeywords.forEach((k, i) => {
-    const el = document.createElement('span');
-    el.className = 'chip';
-    el.innerHTML = esc(k) + '<span class="x" data-rm="' + i + '">×</span>';
-    frag.appendChild(el);
+function renderConds(focusRow){
+  const box = $('#condList');
+  const multi = draftConds.length > 1;
+  let html = '';
+  draftConds.forEach((r, i) => {
+    if(i > 0){
+      html += '<div class="cjoin"><span class="cand">且</span></div>';
+    }
+    const chips = r.keywords.map((k, j) =>
+      '<span class="chip" title="' + esc(k) + '"><span class="kt">' + esc(k) + '</span>'
+      + '<span class="x" data-rm-row="' + i + '" data-rm-idx="' + j + '">×</span></span>').join('');
+    html += '<div class="crow" data-focus-row="' + i + '">'
+      + '<div class="cgut"><span class="cnum">' + (i + 1) + '</span></div>'
+      + '<div class="cbody">'
+      + '<select class="csel sel-field" data-row="' + i + '" title="作用字段">'
+      + '<option value="both"' + (r.field_scope === 'both' ? ' selected' : '') + '>玩法名称或描述</option>'
+      + '<option value="name"' + (r.field_scope === 'name' ? ' selected' : '') + '>仅玩法名称</option>'
+      + '<option value="desc"' + (r.field_scope === 'desc' ? ' selected' : '') + '>仅描述</option>'
+      + '</select>'
+      + '<select class="csel sel-join" data-row="' + i + '" title="同一行内多个关键词的判断关系">'
+      + '<option value="or"' + (r.join === 'or' ? ' selected' : '') + '>包含任一</option>'
+      + '<option value="and"' + (r.join === 'and' ? ' selected' : '') + '>包含全部</option>'
+      + '</select>'
+      + '<div class="kwbox" data-row="' + i + '">'
+      + chips
+      + '<input type="text" class="kwinput" data-row="' + i + '" placeholder="输入关键词，回车或逗号添加">'
+      + '</div>'
+      + '</div>'
+      + '<button type="button" class="cdel' + (multi ? '' : ' hide') + '" data-del-row="' + i
+      + '" title="删除该行条件">✕</button>'
+      + '</div>';
   });
-  box.insertBefore(frag, input);
-  $('#kwCount').textContent = draftKeywords.length + ' 个词';
-  $('#kwCount').classList.toggle('over', draftKeywords.length >= MAX_KW);
+  box.innerHTML = html;
+  updateKwMeta();
+  if(focusRow !== undefined) focusRowInput(focusRow);
 }
 
-$('#kwBox').addEventListener('mousedown', e => {
-  if(e.target.dataset.rm !== undefined) e.preventDefault();
-});
-$('#kwBox').addEventListener('click', e => {
-  if(e.target.dataset.rm !== undefined){
-    draftKeywords.splice(Number(e.target.dataset.rm), 1);
-    renderChips();
-    return;
-  }
-  $('#kwInput').focus();
-});
-$('#kwInput').addEventListener('focus', () => $('#kwBox').classList.add('focus'));
-$('#kwInput').addEventListener('blur', () => {
-  $('#kwBox').classList.remove('focus');
-  if($('#kwInput').value.trim()) addWords($('#kwInput').value);
-});
-$('#kwInput').addEventListener('keydown', e => {
-  if(e.key === 'Enter' || e.key === ',' || e.key === '，'){
-    e.preventDefault();
-    addWords($('#kwInput').value);
-  } else if(e.key === 'Backspace' && !$('#kwInput').value && draftKeywords.length){
-    draftKeywords.pop(); renderChips();
-  }
-});
-$('#kwInput').addEventListener('paste', e => {
-  const txt = (e.clipboardData || window.clipboardData).getData('text');
-  if(/[\n,，;；]/.test(txt)){
-    e.preventDefault();
-    addWords(txt);
-  }
-});
+function updateKwMeta(){
+  const total = draftConds.reduce((n, r) => n + r.keywords.length, 0);
+  const atMax = total >= MAX_KW;
+  $('#kwCount').textContent = total + ' / ' + MAX_KW + ' 个词' + (atMax ? ' · 已达上限' : '');
+  $('#kwCount').classList.toggle('over', atMax);
+}
 
-function addWords(raw){
-  const parts = String(raw).split(/[\n,，;；]+/).map(s => s.trim()).filter(Boolean);
-  if(parts.length === 0){ $('#kwInput').value = ''; return; }
-  let added = 0, dup = 0, tooLong = 0, over = 0;
-  const seen = new Set(draftKeywords.map(normalize));
+/* 只原地更新某一行的关键词标签，保留输入框（含未提交文本、焦点）和其他行 DOM */
+function syncRowChips(row, clearInput){
+  const cond = draftConds[row];
+  if(!cond) return;
+  const box = document.querySelector('.kwbox[data-row="' + row + '"]');
+  if(box){
+    const input = box.querySelector('.kwinput');
+    box.querySelectorAll('.chip').forEach(c => c.remove());
+    cond.keywords.forEach((k, j) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.title = k;
+      chip.innerHTML = '<span class="kt">' + esc(k) + '</span>'
+        + '<span class="x" data-rm-row="' + row + '" data-rm-idx="' + j + '">×</span>';
+      input ? box.insertBefore(chip, input) : box.appendChild(chip);
+    });
+    if(input && clearInput) input.value = '';
+    if(cond.keywords.length) box.classList.remove('err');
+  }
+  updateKwMeta();
+}
+
+function addWordsToRow(row, raw){
+  const cond = draftConds[row];
+  if(!cond) return;
+  const parts = String(raw).split(/[\n\r\t,，;；、]+/).map(s => s.trim()).filter(Boolean);
+  if(parts.length === 0) return;
+  let added = 0, dup = 0, tooLong = 0, capped = 0;
+  const seen = new Set(cond.keywords.map(normalize));
   for(const p of parts){
     if(p.length > MAX_LEN){ tooLong++; continue; }
-    if(draftKeywords.length >= MAX_KW){ over++; continue; }
     const n = normalize(p);
     if(!n || seen.has(n)){ dup++; continue; }
-    seen.add(n); draftKeywords.push(p); added++;
+    const total = draftConds.reduce((x, r) => x + r.keywords.length, 0);
+    if(total >= MAX_KW){ capped++; continue; }
+    seen.add(n); cond.keywords.push(p); added++;
   }
-  $('#kwInput').value = '';
-  renderChips();
+  syncRowChips(row, true);
   if(added) $('#errKw').classList.remove('show');
-  if(tooLong) toast(tooLong + ' 个词超过 ' + MAX_LEN + ' 字已忽略', true);
-  if(over) toast('已达上限 ' + MAX_KW + ' 个词', true);
-  if(!added && dup && !tooLong && !over) toast('关键词重复，已忽略');
+  const errs = [];
+  if(tooLong) errs.push(tooLong + ' 个词超过 ' + MAX_LEN + ' 字已忽略');
+  if(capped) errs.push('已达 ' + MAX_KW + ' 个关键词上限，' + capped + ' 个词未添加');
+  if(errs.length){ toast(errs.join('；'), true); return; }
+  if(!added && dup) toast('关键词重复，已忽略');
 }
 
-function dupKeywords(){
-  const mine = new Set(draftKeywords.map(normalize));
-  const hit = [];
-  db.forEach(c => {
-    if(c.id === editingId) return;
-    c.keywords.forEach(k => {
-      if(mine.has(normalize(k))) hit.push({kw:k, cid:c.id});
-    });
-  });
-  return hit;
+$('#condList').addEventListener('mousedown', e => {
+  if(e.target.dataset.rmRow !== undefined) e.preventDefault();
+});
+$('#condList').addEventListener('click', e => {
+  const t = e.target;
+  if(t.dataset.rmRow !== undefined){
+    draftConds[+t.dataset.rmRow].keywords.splice(+t.dataset.rmIdx, 1);
+    syncRowChips(+t.dataset.rmRow);
+    return;
+  }
+  if(t.dataset.delRow !== undefined){
+    const i = +t.dataset.delRow;
+    draftConds.splice(i, 1);
+    if(!draftConds.length) draftConds.push({field_scope:'both', join:'or', keywords:[]});
+    renderConds(Math.max(0, i - 1));
+    return;
+  }
+  const rowEl = t.closest('.crow');
+  if(rowEl && !t.closest('.csel') && !t.closest('.cdel')){
+    focusRowInput(+rowEl.dataset.focusRow);
+  }
+});
+$('#condList').addEventListener('change', e => {
+  const t = e.target;
+  if(t.classList.contains('sel-field')) draftConds[+t.dataset.row].field_scope = t.value;
+  if(t.classList.contains('sel-join'))  draftConds[+t.dataset.row].join = t.value;
+});
+$('#condList').addEventListener('keydown', e => {
+  const el = e.target;
+  if(!el.classList || !el.classList.contains('kwinput')) return;
+  const row = +el.dataset.row;
+  if(e.key === 'Enter' || e.key === ',' || e.key === '，'){
+    e.preventDefault();
+    addWordsToRow(row, el.value);
+  } else if(e.key === 'Backspace' && !el.value){
+    const c = draftConds[row];
+    if(c && c.keywords.length){ c.keywords.pop(); syncRowChips(row); }
+  }
+});
+$('#condList').addEventListener('paste', e => {
+  const el = e.target;
+  if(!el.classList || !el.classList.contains('kwinput')) return;
+  const txt = e.clipboardData && e.clipboardData.getData ? e.clipboardData.getData('text') : '';
+  if(/[\n\r\t,，;；、]/.test(txt)){ e.preventDefault(); addWordsToRow(+el.dataset.row, txt); }
+});
+$('#condList').addEventListener('blur', e => {
+  const el = e.target;
+  if(el.classList && el.classList.contains('kwinput') && el.value.trim()){
+    addWordsToRow(+el.dataset.row, el.value);
+  }
+}, true);
+$('#condList').addEventListener('focus', e => {
+  const el = e.target;
+  if(el.classList && el.classList.contains('kwinput')){
+    $$('.kwbox').forEach(b => b.classList.remove('focus'));
+    el.closest('.kwbox').classList.add('focus');
+  }
+}, true);
+
+$('#btnAddCond').onclick = () => {
+  draftConds.push({field_scope:'both', join:'or', keywords:[]});
+  renderConds(draftConds.length - 1);
+};
+
+/* ---------- 弹窗：适用发布时间 ---------- */
+function clearTrigErr(){
+  $('#errTrig').classList.remove('show');
+  $('#trigAt').classList.remove('inp-err');
+}
+function setTrigErr(msg){
+  $('#errTrig').textContent = msg;
+  $('#errTrig').classList.add('show');
+  $('#trigAt').classList.add('inp-err');
+  $('#trigAt').focus();
+}
+function syncTrigMode(){
+  const after = $('#tmAfter').checked;
+  $('#trigFixed').classList.toggle('show', after);
+  $('#trigHint').textContent = after
+    ? '仅匹配该时间及之后发布的玩法，精确到分钟'
+    : '不限：回扫所有时段内发布的玩法，统计量较大';
+  if(!after){
+    clearTrigErr();
+    if(document.activeElement === $('#trigAt')) $('#trigAt').blur();
+  }
+}
+$$('input[name="trigMode"]').forEach(r => r.addEventListener('change', syncTrigMode));
+$('#trigAt').addEventListener('input', () => {
+  $('#trigAt').classList.remove('inp-err');
+  $('#errTrig').classList.remove('show');
+});
+
+/* ---------- 弹窗：打开 ---------- */
+function openEdit(id){
+  const found = id ? db.find(x => x.id === id) : null;
+  if(id && !found){ toast('配置不存在', true); return; }
+  editingId = id || null;
+  const isEdit = !!id;
+  const c = found;
+
+  $('#editTitle').textContent = isEdit ? '编辑关键词配置' : '新增关键词配置';
+  draftConds = c
+    ? c.conditions.map(r => ({field_scope:r.field_scope, join:r.join, keywords:r.keywords.slice()}))
+    : [{field_scope:'both', join:'or', keywords:[]}];
+
+  const mode = c ? (c.trigger_mode || 'any') : 'any';
+  $('#tmAny').checked   = mode === 'any';
+  $('#tmAfter').checked = mode === 'after';
+  $('#trigAt').value = (c && mode === 'after' && c.trigger_at) ? toInput(parse(c.trigger_at)) : '';
+
+  $('#errKw').classList.remove('show');
+  clearTrigErr();
+  syncTrigMode();
+  renderConds(0);
+  $('#editWarn').classList.toggle('show', !!(isEdit && c && c.enabled_state === 'on'));
+
+  $('#editMask').classList.add('show');
 }
 
+/* ---------- 保存 ---------- */
 function diffDetail(oldC, newC){
   const parts = [];
-  const oldSet = new Set(oldC.keywords.map(normalize));
-  const newSet = new Set(newC.keywords.map(normalize));
-  const added = newC.keywords.filter(k => !oldSet.has(normalize(k)));
-  const removed = oldC.keywords.filter(k => !newSet.has(normalize(k)));
+  const oldK = new Set(oldC.conditions.flatMap(r => r.keywords.map(normalize)));
+  const newK = new Set(newC.conditions.flatMap(r => r.keywords.map(normalize)));
+  const added = newC.conditions.flatMap(r => r.keywords).filter(k => !oldK.has(normalize(k)));
+  const removed = oldC.conditions.flatMap(r => r.keywords).filter(k => !newK.has(normalize(k)));
   if(added.length || removed.length){
     let s = '关键词';
     if(added.length) s += ' <span class="add">+' + esc(added.join('、')) + '</span>';
     if(removed.length) s += ' <span class="del">-' + esc(removed.join('、')) + '</span>';
     parts.push(s);
   }
-  if(timeModeOf(oldC) !== timeModeOf(newC)
-     || oldC.start_at !== newC.start_at || oldC.end_at !== newC.end_at){
-    parts.push('生效时间 ' + timeText(oldC) + ' → ' + timeText(newC));
+  if(oldC.conditions.length !== newC.conditions.length){
+    parts.push('条件行 ' + oldC.conditions.length + ' → ' + newC.conditions.length);
+  } else {
+    const sig = arr => arr.map(r => r.field_scope + ':' + r.join).join('|');
+    if(sig(oldC.conditions) !== sig(newC.conditions)) parts.push('条件逻辑有调整');
   }
-  if(oldC.field_scope !== newC.field_scope){
-    parts.push('作用字段 ' + SCOPE_LABEL[oldC.field_scope] + '→' + SCOPE_LABEL[newC.field_scope]);
+  if(oldC.trigger_mode !== newC.trigger_mode || oldC.trigger_at !== newC.trigger_at){
+    parts.push('适用发布时间 ' + trigText(oldC) + ' → ' + trigText(newC));
   }
   return parts.length ? parts.join('；') : '无字段变化';
 }
@@ -787,117 +1345,138 @@ function kwBrief(arr){
 }
 
 $('#btnSave').onclick = () => {
-  if($('#kwInput').value.trim()) addWords($('#kwInput').value);
+  /* 把每行输入框里未提交的文本先收进来 */
+  $$('.kwinput').forEach(el => { if(el.value.trim()) addWordsToRow(+el.dataset.row, el.value); });
 
-  const errKw = $('#errKw');
-  errKw.classList.remove('show');
-  clearTimeErr();
+  $('#errKw').classList.remove('show');
+  clearTrigErr();
 
-  if(draftKeywords.length === 0){ errKw.classList.add('show'); return; }
-
-  const mode = $('#tmFixed').checked ? 'fixed' : 'always';
-  let sd = null, ed = null;
-  if(mode === 'fixed'){
-    const s = $('#startAt').value, e = $('#endAt').value;
-    if(!s && !e){ setTimeErr('请选择生效开始时间和结束时间', 'both'); return; }
-    if(!s){ setTimeErr('请选择生效开始时间', 'start'); return; }
-    if(!e){ setTimeErr('请选择生效结束时间', 'end'); return; }
-
-    sd = new Date(s); ed = new Date(e);
-    if(isNaN(sd.getTime()) || isNaN(ed.getTime())){
-      setTimeErr('请输入有效的生效时间', 'both'); return;
+  for(let i = 0; i < draftConds.length; i++){
+    if(!draftConds[i].keywords.length){
+      $('#errKw').textContent = '第 ' + (i + 1) + ' 行还没有添加关键词';
+      $('#errKw').classList.add('show');
+      $$('.kwbox').forEach(b => b.classList.toggle('err', !draftConds[+b.dataset.row].keywords.length));
+      focusRowInput(i);
+      return;
     }
-    if(ed.getTime() <= sd.getTime()){
-      setTimeErr('结束时间必须晚于开始时间', 'end'); return;
+  }
+
+  const trigMode = $('#tmAfter').checked ? 'after' : 'any';
+  let trigAt = null;
+  if(trigMode === 'after'){
+    const v = $('#trigAt').value;
+    if(!v){ setTrigErr('请选择适用发布时间'); return; }
+    const d = new Date(v);
+    if(isNaN(d.getTime())){ setTrigErr('请输入有效的适用发布时间'); return; }
+    if(d.getFullYear() < 2000 || d.getFullYear() > 2100){
+      setTrigErr('年份需在 2000 至 2100 之间'); return;
     }
-    if(sd.getFullYear() < 2000 || sd.getFullYear() > 2100 || ed.getFullYear() < 2000 || ed.getFullYear() > 2100){
-      setTimeErr('年份需在 2000 至 2100 之间', 'both'); return;
-    }
+    trigAt = fmt(d);
   }
 
   const doSave = () => {
     if(editingId){
       const c = db.find(x => x.id === editingId);
-      const before = {keywords:c.keywords.slice(), time_mode:timeModeOf(c),
-                      start_at:c.start_at, end_at:c.end_at, field_scope:c.field_scope};
-      c.field_scope = $('#fieldScope').value;
-      c.keywords = draftKeywords.slice();
-      c.time_mode = mode;
-      c.start_at = mode === 'fixed' ? fmt(sd) : null;
-      c.end_at = mode === 'fixed' ? fmt(ed) : null;
+      const wasOn = c.enabled_state === 'on';
+      const before = {
+        conditions: c.conditions.map(r => ({field_scope:r.field_scope, join:r.join, keywords:r.keywords.slice()})),
+        trigger_mode: c.trigger_mode, trigger_at: c.trigger_at
+      };
+      c.conditions = draftConds.map(r => ({
+        field_scope: r.field_scope, join: r.join, keywords: r.keywords.slice()
+      }));
+      c.trigger_mode = trigMode;
+      c.trigger_at = trigAt;
+      if(wasOn) c.enabled_state = 'off';
       const detail = diffDetail(before, c);
-      pushLog('编辑', c, detail);
+      pushLog('编辑', c, detail + (wasOn ? '；已启用 → 已关闭，需重新开启' : ''));
       saveDb();
       closeMask('editMask');
+      startTask(c);
       render();
-      toast('已保存');
+      toast(wasOn ? '已保存，配置已转为「已关闭」，请重新开启' : '已保存，正在统计影响面…');
     } else {
       const cfg = {
         id: nextId(),
-        field_scope: $('#fieldScope').value,
-        keywords: draftKeywords.slice(),
-        time_mode: mode,
-        start_at: mode === 'fixed' ? fmt(sd) : null,
-        end_at: mode === 'fixed' ? fmt(ed) : null,
+        conditions: draftConds.map(r => ({
+          field_scope: r.field_scope, join: r.join, keywords: r.keywords.slice()
+        })),
+        trigger_mode: trigMode,
+        trigger_at: trigAt,
         enabled_state: 'pending',
         created_by: ME,
         created_at: fmt(new Date())
       };
       db.unshift(cfg);
-      pushLog('新增', cfg, '关键词：' + esc(kwBrief(cfg.keywords))
-        + '；作用字段：' + SCOPE_LABEL[cfg.field_scope]
-        + '；生效：' + timeText(cfg)
+      const allKws = cfg.conditions.flatMap(r => r.keywords);
+      pushLog('新增', cfg, '关键词：' + esc(kwBrief(allKws))
+        + '；条件行：' + cfg.conditions.length
+        + '；适用发布时间：' + trigText(cfg)
         + '；启用状态：待开启');
       saveDb();
+      clearFilters();
       page = 1;
       closeMask('editMask');
+      startTask(cfg);
       render();
-      toast('已新增，默认为待开启');
+      toast('已新增，正在统计影响面…');
     }
   };
-
-  const dups = dupKeywords();
-  if(dups.length){
-    const seen = new Set();
-    const lines = [];
-    dups.forEach(d => {
-      const key = d.kw + '@' + d.cid;
-      if(seen.has(key)) return;
-      seen.add(key);
-      lines.push('<span style="color:var(--blue)">' + esc(d.kw) + '</span> 已在 <code>' + esc(d.cid) + '</code> 中');
-    });
-    confirmDialog({
-      title: '关键词重复',
-      body: '以下关键词在其他配置中已存在：<br>' + lines.slice(0, 5).join('<br>')
-        + (lines.length > 5 ? '<br>…共 ' + lines.length + ' 处' : '')
-        + '<br><br>继续保存不会重复推送（推审时按玩法合并），但会造成配置冗余，建议合并到已有配置。',
-      okText: '仍然保存',
-      onOk: doSave
-    });
-    return;
-  }
 
   doSave();
 };
 
+/* ---------- 开启 / 关闭 / 删除 ---------- */
 function toggleEnable(id){
   const c = db.find(x => x.id === id);
   if(!c) return;
-  const from = c.enabled_state || 'pending';
-  const to = from === 'on' ? 'off' : 'on';
-  c.enabled_state = to;
-  pushLog(to === 'on' ? '开启' : '关闭', c,
-    '启用状态：' + EN_LABEL[from] + ' → ' + EN_LABEL[to]);
-  saveDb();
-  render();
 
-  if(to === 'on'){
-    const ts = timeStateOf(c);
-    if(ts.key === 'active') toast('已开启，正在参与推审判定');
-    else toast('已开启，但' + (ts.key === 'waiting' ? '开始时间未到' : '配置已过期') + '，暂不参与推审判定', true);
-  } else {
-    toast('已关闭，已停止推审判定');
+  if(c.enabled_state === 'on'){
+    confirmDialog({
+      title: '确认关闭',
+      body: '关闭后，这条配置将停止参与推审判定；已推送的审核单不会回滚。',
+      okText: '确认关闭',
+      danger: true,
+      onOk: () => {
+        const cur = db.find(x => x.id === id);
+        if(!cur) return;
+        cur.enabled_state = 'off';
+        pushLog('关闭', cur, '启用状态：已启用 → 已关闭');
+        saveDb(); render();
+        toast('已关闭，已停止推审判定');
+      }
+    });
+    return;
   }
+
+  if(!c.task || c.task.status !== 'done'){
+    toast('影响面统计中，请稍候再开启', true);
+    return;
+  }
+
+  const n = c.task.count;
+  const matchedNames = (c.task.matched || []).slice(0, 3)
+    .map(pid => { const p = POOL.find(x => x.id === pid); return p ? p.name : pid; });
+  const from = c.enabled_state || 'pending';
+
+  const body = (n > 0
+      ? '开启后，这条配置将影响 <b>' + n + '</b> 个玩法推送审核。'
+        + '<div class="hitnames">已匹配：' + esc(matchedNames.join('、'))
+        + (c.task.matched.length > 3 ? ' 等' : '') + '</div>'
+      : '当前未匹配到玩法，开启后新发布的玩法仍会按规则触发。')
+    + '<div class="tip">开启后如需修改条件，配置将自动转为「已关闭」，需重新统计并确认开启。</div>';
+
+  confirmDialog({
+    title: '确认开启',
+    body: body,
+    okText: '确认开启',
+    onOk: () => {
+      c.enabled_state = 'on';
+      pushLog('开启', c, '启用状态：' + EN_LABEL[from] + ' → 已启用；确认影响面 ' + n + ' 个玩法');
+      saveDb(); render();
+      toast('已开启，正在参与推审判定');
+    }
+  });
 }
 
 function askDelete(id){
@@ -910,7 +1489,8 @@ function askDelete(id){
     danger: true,
     onOk: () => {
       db = db.filter(x => x.id !== id);
-      pushLog('删除', c, '删除配置，原关键词：' + esc(kwBrief(c.keywords))
+      pushLog('删除', c, '删除配置，原关键词：'
+        + esc(kwBrief(c.conditions.flatMap(r => r.keywords)))
         + '；启用状态：' + EN_LABEL[c.enabled_state || 'pending']);
       saveDb();
       render();
@@ -919,115 +1499,165 @@ function askDelete(id){
   });
 }
 
-$('#btnNew').onclick = () => openEdit(null);
+/* ---------- 操作日志（按配置） ---------- */
+const ACT_STYLE = {'新增':'a-add','编辑':'a-edit','开启':'a-on','关闭':'a-off','删除':'a-del'};
 
-$('#btnSearch').onclick = () => {
+function openLogs(id){
+  const c = db.find(x => x.id === id);
+  const rows = logs.filter(l => l.config_id === id);
+  $('#logTitle').textContent = '操作日志 · ' + id;
+  const body = $('#logBody');
+
+  if(rows.length === 0){
+    body.innerHTML = '<div class="empty"><div class="big">该配置暂无操作记录</div>'
+      + '新增、编辑、开启、关闭后会在这里留痕</div>';
+  } else {
+    const html = rows.map(l => {
+      const cls = ACT_STYLE[l.action] || 'a-edit';
+      return '<tr>'
+        + '<td class="c-time">' + esc(l.time) + '</td>'
+        + '<td class="c-user">' + esc(l.operator) + '</td>'
+        + '<td class="c-act"><span class="act-tag ' + cls + '">' + esc(l.action) + '</span></td>'
+        + '<td class="log-detail">' + l.detail + '</td>'
+        + '</tr>';
+    }).join('');
+    body.innerHTML = '<table class="log-table"><thead><tr>'
+      + '<th class="c-time">时间</th><th class="c-user">操作人</th>'
+      + '<th class="c-act">动作</th><th>详情</th>'
+      + '</tr></thead><tbody>' + html + '</tbody></table>';
+  }
+  $('#logMask').classList.add('show');
+}
+
+$('#btnNew').onclick = () => openEdit(null);
+$('#condEdit').onclick = () => {
+  const id = condCfgId;
+  closeMask('condMask');
+  if(id) openEdit(id);
+};
+
+function clearFilters(){
+  filters = {kw:'', date:'', enStatus:''};
+  $('#fKeyword').value = '';
+  $('#fDate').value = '';
+  $('#fEnStatus').value = '';
+}
+function applyFilters(){
   filters = {
     kw: $('#fKeyword').value,
     date: $('#fDate').value,
-    effStatus: $('#fEffStatus').value,
     enStatus: $('#fEnStatus').value
   };
   page = 1; render();
-};
-$('#btnReset').onclick = () => {
-  $('#fKeyword').value = ''; $('#fDate').value = '';
-  $('#fEffStatus').value = ''; $('#fEnStatus').value = '';
-  filters = {kw:'', date:'', effStatus:'', enStatus:''};
-  page = 1; render();
-};
-$('#fKeyword').addEventListener('keydown', e => { if(e.key === 'Enter') $('#btnSearch').click(); });
+}
+$('#fKeyword').addEventListener('input', applyFilters);
+$('#fDate').addEventListener('change', applyFilters);
+$('#fEnStatus').addEventListener('change', applyFilters);
 $('#prevPage').onclick = () => { if(page > 1){ page--; render(); } };
-$('#nextPage').onclick = () => { const n = Math.ceil(filtered().length / PAGE_SIZE); if(page < n){ page++; render(); } };
+$('#nextPage').onclick = () => {
+  const n = Math.ceil(filtered().length / PAGE_SIZE);
+  if(page < n){ page++; render(); }
+};
 
-const ACT_STYLE = {'新增':'a-add','编辑':'a-edit','开启':'a-on','关闭':'a-off','删除':'a-del'};
+/* ---------- 推审模拟 ---------- */
+(function initSimPick(){
+  const sel = $('#simPick');
+  sel.innerHTML = '<option value="">从样本池选一条…</option>'
+    + POOL.map(p => '<option value="' + p.id + '">' + p.id + ' · ' + esc(p.name) + '</option>').join('');
+  sel.onchange = () => {
+    const p = POOL.find(x => x.id === sel.value);
+    if(!p) return;
+    $('#simName').value = p.name;
+    $('#simDesc').value = p.desc;
+    $('#simPub').value = toInput(parse(p.published_at));
+  };
+})();
 
-function renderLogs(){
-  const body = $('#logBody');
-  if(logs.length === 0){
-    body.innerHTML = '<div class="empty"><div class="big">暂无操作记录</div>新增、编辑、开启、关闭或删除配置后会在这里留痕</div>';
-    return;
-  }
-  const rows = logs.map(l => {
-    const cls = ACT_STYLE[l.action] || 'a-edit';
-    return '<tr>'
-      + '<td class="c-time">' + esc(l.time) + '</td>'
-      + '<td class="c-user">' + esc(l.operator) + '</td>'
-      + '<td class="c-cid"><code>' + esc(l.config_id) + '</code></td>'
-      + '<td class="c-act"><span class="act-tag ' + cls + '">' + esc(l.action) + '</span></td>'
-      + '<td class="log-detail">' + l.detail + '</td>'
-      + '</tr>';
-  }).join('');
-  body.innerHTML = '<table class="log-table"><thead><tr>'
-    + '<th class="c-time">时间</th><th class="c-user">操作人</th>'
-    + '<th class="c-cid">配置</th><th class="c-act">动作</th><th>详情</th>'
-    + '</tr></thead><tbody>' + rows + '</tbody></table>';
-}
-$('#btnLog').onclick = () => { renderLogs(); $('#logMask').classList.add('show'); };
-
-function matchOne(c, name, desc){
-  const n = normalize(name), d = normalize(desc);
-  const hits = [];
-  for(const k of c.keywords){
-    const nk = normalize(k);
-    if(!nk) continue;
-    if((c.field_scope === 'name' || c.field_scope === 'both') && n.includes(nk)){
-      hits.push({field:'玩法名称', keyword:k});
-    }
-    if((c.field_scope === 'desc' || c.field_scope === 'both') && d.includes(nk)){
-      hits.push({field:'描述', keyword:k});
-    }
-  }
-  return hits;
-}
+$('#simPub').value = toInput(new Date());
 
 $('#btnSim').onclick = () => {
   const name = $('#simName').value;
   const desc = $('#simDesc').value;
   if(!name.trim() && !desc.trim()){ toast('请至少填写玩法名称或描述', true); return; }
 
-  const live = db.filter(isLive);
-  const idle = db.filter(c => c.enabled_state === 'on' && timeStateOf(c).key !== 'active');
+  const pubRaw = $('#simPub').value;
+  const pub = pubRaw ? new Date(pubRaw) : new Date();
+  const play = {name: name, desc: desc, published_at: fmt(pub)};
+
+  const on = db.filter(isLive);
   const matched = [];
-  live.forEach(c => {
-    const hits = matchOne(c, name, desc);
-    if(hits.length) matched.push({cfg:c, hits});
+  const judge = on.map(c => {
+    if(!triggerOk(c, play)){
+      const need = (c.trigger_mode === 'after' && c.trigger_at) ? c.trigger_at : '';
+      return {cfg: c, ok: false, reason: '玩法发布时间早于适用发布时间，要求 ' + esc(need) + ' 之后发布'};
+    }
+    const hits = matchHits(c, play);
+    if(hits.length) return {cfg: c, ok: true, hits: hits};
+    const rows = condRows(c);
+    if(!rows.length) return {cfg: c, ok: false, reason: '尚未配置有效条件'};
+    const miss = [];
+    rows.forEach((r, i) => { if(!rowHit(r, play)) miss.push({r: r, i: i}); });
+    const parts = miss.slice(0, 2).map(m =>
+      '第 ' + (m.i + 1) + ' 行未满足（需' + SCOPE_SHORT[m.r.field_scope] + joinLabel(m.r)
+      + '：' + esc(m.r.keywords.join('、')) + '）');
+    if(miss.length > 2) parts.push('等 ' + miss.length + ' 行未满足');
+    return {cfg: c, ok: false, reason: parts.join('；') || '未命中任何关键词'};
   });
+  on.forEach((c, i) => { if(judge[i].ok) matched.push({cfg: c, hits: judge[i].hits}); });
 
   const box = $('#simResult');
-  const foot = idle.length
-    ? '<div class="hint" style="margin-top:8px">另有 ' + idle.length + ' 条配置已开启但不在生效时间内，未参与判定。</div>'
-    : '';
+  const judgeHTML = '<details class="judge"' + (matched.length === 0 ? ' open' : '') + '>'
+    + '<summary>逐条判定明细（已启用 ' + on.length + ' 条）</summary>'
+    + (on.length === 0
+        ? '<div class="judge-empty">当前没有已启用的配置</div>'
+        : '<div class="judge-list">' + judge.map(j => {
+            if(j.ok){
+              const hits = j.hits.map(h => '<span class="fld">[' + h.field + ']</span> 含 <span class="kw">'
+                + esc(h.keyword) + '</span>').join('，');
+              return '<div class="j-row ok"><span class="j-mark">✓</span>'
+                + '<div class="j-body"><span class="j-id">' + esc(j.cfg.id) + '</span>'
+                + '<span class="j-reason">' + hits + '</span></div></div>';
+            }
+            return '<div class="j-row no"><span class="j-mark">✗</span>'
+              + '<div class="j-body"><span class="j-id">' + esc(j.cfg.id) + '</span>'
+              + '<span class="j-reason">' + j.reason + '</span></div></div>';
+          }).join('') + '</div>')
+    + '</details>';
 
   if(matched.length === 0){
-    box.innerHTML = '<div class="res-no">未命中任何生效中的配置，<b>不推送审核</b>。</div>'
-      + '<div class="hint" style="margin-top:8px">当前已启用且生效中的配置共 ' + live.length + ' 条</div>'
-      + foot;
+    box.innerHTML = '<div class="res-no">未命中任何已启用的配置，<b>不推送审核</b>。</div>'
+      + judgeHTML;
     return;
   }
 
   const detail = matched.map(m =>
     '<div class="row"><span class="cid">' + esc(m.cfg.id) + '</span> '
-    + m.hits.map(h => '<span class="fld">[' + h.field + ']</span> 含 <span class="kw">' + esc(h.keyword) + '</span>').join('，')
+    + m.hits.map(h => '<span class="fld">[' + h.field + ']</span> 含 <span class="kw">'
+        + esc(h.keyword) + '</span>').join('，')
     + '</div>'
   ).join('');
 
   box.innerHTML = '<div class="res-ok">命中 ' + matched.length + ' 条配置，合并推送 1 条审核单</div>'
     + '<div class="summary">审核单按玩法维度去重：命中多个配置或多个词时只推一条，命中详情随单附上。</div>'
     + '<div class="hit">' + detail + '</div>'
-    + foot;
+    + judgeHTML;
 };
 
+/* ---------- 启动 ---------- */
 load();
 render();
 
-let lastSig = '';
-function tick(){
-  const sig = db.map(c => c.id + timeStateOf(c).key + c.enabled_state).join('|');
-  if(sig !== lastSig){ lastSig = sig; render(); }
-}
-lastSig = db.map(c => c.id + timeStateOf(c).key + c.enabled_state).join('|');
-setInterval(tick, 30000);
+/* 迁移后没有任务结果的配置，补跑一次 */
+(function resumeTasks(){
+  let need = false;
+  db.forEach(c => {
+    if(c.task && c.task.status === 'running' && !c.task.started_at){
+      need = true;
+      startTask(c, 600);
+    }
+  });
+  if(need) render();
+})();
 </script>
 </body>
 </html>
