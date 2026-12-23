@@ -898,7 +898,11 @@ function seed(){
      enabled:true, created_by:'李四', created_at:fmt(addDays(now,-3))},
     {id:'KW2026120106',
      conditions:[{field_scope:'name', join:'or', keywords:['福利','盛典']}],
-     enabled:true, created_by:'李四', created_at:fmt(addDays(now,-4))}
+     enabled:true, created_by:'李四', created_at:fmt(addDays(now,-4))},
+    /* 0107：新增后尚未开始匹配 */
+    {id:'KW2026120107',
+     conditions:[{field_scope:'both', join:'or', keywords:['满减','优惠券']}],
+     enabled:false, created_by:'李四', created_at:nowStr}
   ];
 
   function buildRun(cfg, from, to){
@@ -934,6 +938,7 @@ function seed(){
   /* 0106：此前已推送一批，再次匹配完成后待推送 */
   list[5].run = buildRun(list[5], from30, nowStr);
 
+  /* 0107：新增后尚未开始匹配（无 run） */
   return list;
 }
 /* 部分浏览器在 file:// 下禁用本地存储，统一通过 try/catch 访问，失败时内存内照常使用 */
@@ -1396,7 +1401,7 @@ function openRule(){ $('#ruleMask').classList.add('show'); }
 function resetDemo(){
   confirmDialog({
     title: '重置演示数据',
-    body: '将清空当前全部配置与操作日志，并恢复 6 条演示配置。',
+    body: '将清空当前全部配置与操作日志，并恢复 7 条演示配置。',
     okText: '确认重置',
     danger: true,
     onOk: () => {
