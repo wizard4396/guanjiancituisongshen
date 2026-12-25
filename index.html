@@ -58,6 +58,9 @@ body{
   justify-content:center;flex:none;}
 .field{display:flex;align-items:center;gap:6px;}
 .field label{font-size:13px;color:var(--t2);white-space:nowrap;}
+.f-clear{font-family:inherit;font-size:12px;color:var(--t3);background:none;border:none;
+  padding:2px 0;cursor:pointer;white-space:nowrap;transition:color .12s;}
+.f-clear:hover{color:var(--blue);}
 
 /* 字段问号提示 */
 .qmark{position:relative;display:inline-flex;align-items:center;justify-content:center;
@@ -323,7 +326,9 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   border-radius:6px;font-size:12px;color:var(--t2);line-height:1.7;}
 .confirm-modal .tip{margin-top:10px;font-size:12px;color:var(--t3);}
 
-.log-modal{width:920px;}
+.log-modal{width:1040px;}
+.log-toolbar{padding:14px 22px 0;}
+.log-toolbar input{width:280px;max-width:100%;}
 
 .cond-modal{width:620px;}
 #condMask{z-index:120;}
@@ -349,16 +354,19 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   border-radius:7px;font-size:12px;color:var(--t2);line-height:1.7;}
 .cond-note b{color:var(--t1);font-weight:600;}
 
-.plays-modal{width:820px;}
+.plays-modal{width:900px;}
 .plays-modal .modal-bd{padding:18px 22px 12px;}
 .plays-modal .cond-lead{margin-bottom:10px;}
-.plays-cond{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;margin-bottom:10px;
-  background:#FAFBFC;border:1px solid var(--bd);border-radius:8px;}
-.plays-cond-lb{font-size:12px;color:var(--t3);line-height:20px;flex:none;white-space:nowrap;}
-.plays-cond-body{flex:1;min-width:0;}
-.plays-cond .c-more{margin-top:4px;}
+.plays-cond-full{margin-bottom:14px;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;
+  background:#FAFBFC;}
+.plays-cond-full .log-panel-hd{margin-bottom:8px;}
+.plays-cond-full .cond-lead{margin-bottom:8px;}
+.push-err{display:none;margin:14px 22px 0;padding:9px 12px;border-radius:8px;
+  background:var(--red-l);border:1px solid #FBC4BC;color:var(--red);
+  font-size:12px;font-weight:500;line-height:1.6;}
+.push-err.show{display:block;}
 .plays-scroll{max-height:52vh;overflow:auto;border:1px solid var(--bd);border-radius:8px;}
-.plays-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.plays-table{width:100%;min-width:700px;border-collapse:collapse;table-layout:fixed;}
 .plays-table th{position:sticky;top:0;background:#FAFBFC;z-index:1;
   font-size:12px;font-weight:500;color:var(--t2);text-align:left;
   padding:9px 12px;border-bottom:1px solid var(--bd);white-space:nowrap;}
@@ -366,16 +374,22 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   vertical-align:middle;color:var(--t2);}
 .plays-table tr:last-child td{border-bottom:none;}
 .pl-idx{width:34px;text-align:center;color:var(--t3);font-variant-numeric:tabular-nums;}
-.pl-cname{width:25%;}
-.pl-pub{width:122px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--t3);}
+.pl-cname{width:22%;}
+.pl-pub{width:124px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--t3);}
 .pl-nm{font-size:13px;color:var(--t1);font-weight:500;line-height:1.5;
   overflow-wrap:anywhere;word-break:break-word;}
 .pl-pid{width:128px;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--t3);}
+.pl-state{width:118px;white-space:nowrap;}
+.push-state{display:inline-block;font-size:11px;line-height:18px;padding:1px 7px;border-radius:4px;white-space:nowrap;}
+.push-state.ready{background:var(--blue-l);color:var(--blue);}
+.push-state.sent{background:var(--fill);color:var(--t3);}
+.push-state.done{background:var(--green-l);color:#009A25;}
 .pl-hits{display:flex;flex-wrap:wrap;gap:4px;}
 .pl-kw{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;line-height:19px;
   border-radius:4px;padding:1px 6px;background:var(--blue-l);color:var(--blue);
   max-width:100%;overflow-wrap:anywhere;word-break:break-word;}
 .pl-kw i{font-style:normal;font-size:11px;color:var(--t3);flex:none;}
+.plays-tip{margin-top:8px;font-size:12px;color:var(--t3);line-height:1.7;}
 .plays-empty{padding:34px 16px 38px;text-align:center;color:var(--t3);font-size:12px;
   border:1px dashed var(--bd2);border-radius:8px;}
 .plays-empty .big{font-size:13px;color:var(--t2);font-weight:500;margin-bottom:4px;}
@@ -447,31 +461,48 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 .a-off{background:var(--fill);color:var(--t2);}
 .a-del{background:var(--red-l);color:var(--red);}
 .log-detail{line-height:1.7;overflow-wrap:anywhere;word-break:normal;}
+.log-detail.has-more{position:relative;padding-right:78px;}
 .log-detail .add{color:var(--green);}
 .log-detail .del{color:var(--red);}
 .log-detail-btn{font-family:inherit;font-size:12px;color:var(--blue);background:none;border:none;
   padding:0 2px;margin-left:6px;cursor:pointer;white-space:nowrap;}
+.log-detail.has-more .log-detail-btn{position:absolute;right:14px;top:11px;margin:0;}
 .log-detail-btn:hover{text-decoration:underline;}
-.log-detail-modal{width:760px;}
+.ls-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;line-height:1.5;}
+.dft{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;max-width:100%;
+  padding:1px 6px;border-radius:4px;font-size:11px;line-height:18px;word-break:break-word;}
+.dft-neutral{background:#F3F4F6;color:var(--t2);}
+.dft-ok{background:var(--blue-l);color:var(--blue);}
+.dft-add{background:var(--green-l);color:#009A25;}
+.dft-op-del{background:var(--red-l);color:var(--red);}
+.dft-scope{background:var(--blue-l);color:var(--blue);}
+.ls-range{margin-top:6px;font-size:12px;color:var(--t3);line-height:1.6;}
+.log-detail-modal{width:820px;}
 #logDetailMask{z-index:130;}
 .log-detail-modal .modal-bd{padding:16px 22px 12px;max-height:70vh;overflow:auto;}
 .ld-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--t3);
   padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #F0F1F2;}
 .ld-meta .act-tag{margin-right:2px;}
+.ld-summary{font-size:12px;line-height:1.75;color:var(--t2);margin-bottom:12px;overflow-wrap:anywhere;}
+.ld-summary .add{color:var(--green);}
+.ld-summary .del{color:var(--red);}
 .log-detail-modal .log-panel{border:none;border-radius:0;padding:0;background:transparent;}
 .log-detail-modal .log-plays{max-height:none;overflow:visible;}
 .log-panel{border:1px solid var(--bd);border-radius:8px;background:#fff;padding:12px 14px;}
 .log-panel-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600;
   color:var(--t2);margin-bottom:10px;}
-.log-reset-tag{font-weight:400;font-size:11px;color:var(--orange);background:var(--orange-l);
-  border-radius:4px;padding:1px 7px;line-height:18px;}
+.log-panel-hd.log-skip-hd{margin-top:14px;padding-top:12px;border-top:1px dashed #E6E8EB;}
+.log-cond-slice{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #E6E8EB;}
+.log-cond-slice .log-panel-hd{margin-bottom:8px;}
+.log-cond-slice .cond-lead{margin-bottom:8px;}
+.log-panel-empty{font-size:12px;color:var(--t3);line-height:1.7;padding:12px;border:1px dashed var(--bd2);
+  border-radius:8px;text-align:center;}
+.log-skip-note{font-weight:400;font-size:11px;color:var(--t3);}
 .log-diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
 .log-diff-col{min-width:0;}
 .log-diff-col h4{font-size:11px;font-weight:600;color:var(--t3);margin-bottom:7px;letter-spacing:.4px;}
 .log-diff-empty{font-size:12px;color:var(--t3);border:1px dashed var(--bd2);border-radius:8px;
   padding:12px;text-align:center;}
-.log-diff-note{font-size:12px;color:var(--t2);background:#FAFBFC;border:1px solid var(--bd);
-  border-radius:6px;padding:7px 10px;margin-bottom:10px;line-height:1.7;}
 .dchip.diff-add{background:var(--green-l);color:#009A25;}
 .dchip.diff-del{background:var(--red-l);color:var(--red);text-decoration:line-through;}
 .crd-field.diff-add{color:#009A25;}
@@ -533,11 +564,10 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
   <div class="page-hd">
     <div class="hd-main">
       <h1>关键词配置</h1>
-      <p>新增或编辑条件并保存后，点击「开始匹配」选择「不限 / 指定时间」发起匹配；匹配完成可查看命中玩法，并在「推送审核确认」中确认后推送人工复审。可随时再次匹配其他时间段，无需修改条件；新发布的玩法不会自动推审。</p>
+      <p>新增或编辑条件并保存后，点击「发起匹配」选择「不限 / 指定时间」；匹配完成可查看命中玩法，并在「推送审核确认」中确认后推送人工复审。可随时再次匹配其他时间段，无需修改条件；新发布的玩法不会自动推审。</p>
     </div>
     <div class="hd-actions">
       <button type="button" class="hd-link" data-reset>重置演示数据</button>
-      <button type="button" class="rule-entry" data-log-all>操作日志</button>
       <button type="button" class="rule-entry" id="btnRule" data-rule><span class="q">?</span>判定规则</button>
     </div>
   </div>
@@ -547,7 +577,13 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       <div class="field">
         <input type="text" id="fKeyword" class="search-input" placeholder="搜索关键词" style="width:190px">
       </div>
+      <div class="field">
+        <label for="fMatchDate">匹配时间</label>
+        <input type="date" id="fMatchDate" title="选择日期后，仅展示匹配时间段包含该日的配置；匹配时间段为「不限」的配置始终展示">
+        <button type="button" class="f-clear" id="fDateClear" style="display:none">清空</button>
+      </div>
       <div class="spacer"></div>
+      <button type="button" class="rule-entry" data-log-all>操作日志</button>
       <button class="btn btn-primary" id="btnNew">+ 新增配置</button>
     </div>
     <table>
@@ -595,7 +631,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       <div class="close" data-close="editMask">×</div>
     </div>
     <div class="modal-bd">
-      <div class="edit-warn" id="editWarn">保存后当前匹配结果与待推送名单失效，需重新点击「开始匹配」并确认推送；已推送的审核单不受影响。</div>
+      <div class="edit-warn" id="editWarn">保存后当前匹配结果与待推送名单失效，需重新点击「发起匹配」并确认推送；已推送的审核单不受影响。</div>
       <div class="form-item">
         <div class="lb-row">
           <label class="lb">匹配条件<span class="req">*</span></label>
@@ -608,6 +644,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
         <div class="hint" id="condHint">多行条件需同时满足；同一行按「包含任一 / 包含全部」判断。回车、逗号、顿号或粘贴批量添加。</div>
         <div class="err" id="errKw">请至少添加一个关键词</div>
       </div>
+      <div class="err" id="errSave">检测到未改动，无法保存</div>
     </div>
     <div class="modal-ft">
       <button class="btn" data-close="editMask">取消</button>
@@ -636,6 +673,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       <h3 id="logTitle">操作日志</h3>
       <div class="close" data-close="logMask">×</div>
     </div>
+    <div class="log-toolbar"><input type="text" id="logSearch" placeholder="搜索关键词（如：抽奖）"></div>
     <div class="log-scroll" id="logBody"></div>
     <div class="modal-ft">
       <button class="btn" data-close="logMask">关闭</button>
@@ -664,7 +702,6 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
     </div>
     <div class="modal-bd" id="condBody"></div>
     <div class="modal-ft">
-      <button class="btn" id="condEdit">编辑此配置</button>
       <button class="btn" data-close="condMask">关闭</button>
     </div>
   </div>
@@ -677,11 +714,11 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       <div class="close" data-close="rangeMask">×</div>
     </div>
     <div class="modal-bd">
+      <div class="range-warn" id="rangeWarn" style="display:none"></div>
       <div class="range-cond">
         <span class="range-cond-lb">匹配条件</span>
         <div class="range-cond-body" id="rangeCond"></div>
       </div>
-      <div class="range-warn" id="rangeWarn" style="display:none"></div>
       <div class="form-item">
         <label class="lb">时间范围</label>
         <div class="time-mode">
@@ -698,7 +735,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
     </div>
     <div class="modal-ft">
       <button class="btn" data-close="rangeMask">取消</button>
-      <button class="btn btn-primary" id="runStart">开始匹配</button>
+      <button class="btn btn-primary" id="runStart">发起匹配</button>
     </div>
   </div>
 </div>
@@ -709,6 +746,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       <h3 id="resultTitle">匹配结果</h3>
       <div class="close" data-close="resultMask">×</div>
     </div>
+    <div class="push-err" id="resultErr">当前匹配玩法均已送审，无法再次推审。</div>
     <div class="modal-bd" id="resultBody"></div>
     <div class="modal-ft">
       <button class="btn" id="resultCancel" data-close="resultMask">关闭</button>
@@ -735,7 +773,7 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
           <span class="rf-arrow">→</span>
           <span class="rf blue">推送审核确认</span>
         </div>
-        <p>保存或编辑条件后，点击「开始匹配」在「匹配确认」弹窗选择时间范围并发起匹配：只匹配并展示命中的存量玩法，不直接推送审核。匹配完成后「查看玩法」只读查看名单；点击「推送审核」打开「推送审核确认」弹窗，点击「确认推送审核」后才会把本次命中的玩法推送人工复审。</p>
+        <p>保存或编辑条件后，点击「发起匹配」在「匹配确认」弹窗选择时间范围并发起匹配：只匹配并展示命中的存量玩法，不直接推送审核。匹配完成后「查看玩法」只读查看名单；点击「推送审核」打开「推送审核确认」弹窗，点击「确认推送审核」后才会把本次命中的玩法推送人工复审。</p>
         <ul>
           <li><b>匹配时间</b>：默认「不限」，匹配全部存量玩法；选择「指定时间」时只需填开始时间（精确到分钟），结束时间默认为发起匹配时的当前时间。想匹配另一段时间，无需修改匹配条件。</li>
           <li><b>匹配条件</b>：多行之间为「且」，需全部满足；同一行「包含任一」命中任意一个词即可，「包含全部」需命中该行全部关键词。</li>
@@ -743,23 +781,24 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
       </div>
       <div class="rule-sec">
         <h4><span class="rn">2</span>多条配置之间是什么关系？</h4>
-        <p>每条配置独立匹配、独立推送：同一玩法命中多条配置时，会分别随各自配置的匹配批次进入审核。当前<b>不做跨配置、跨批次的重复推送去重</b>。</p>
+        <p>每条配置独立匹配；推送按玩法当前版本去重：同一玩法同一版本只推送一次，跨配置、跨批次共享已送审记录；版本发布时间变化视为新版本，可再次推送。</p>
         <div class="rule-note">每次匹配只针对当前配置生效；确认推送只覆盖本次匹配命中的名单，匹配完成后新发布的玩法不计入，也不会自动推审。</div>
       </div>
       <div class="rule-sec">
         <h4><span class="rn">3</span>匹配进度和操作之间怎么流转？</h4>
         <div class="rule-state">
-          <div class="rs-row"><span class="badge b-gray"><i class="bdot"></i>尚未匹配</span><span class="rs-txt">新建或编辑保存后、尚未匹配；列表匹配玩法列显示「尚未匹配」，点击操作列「开始匹配」在匹配确认弹窗选择时间范围。<b>编辑已确认配置并保存会清空当前结果</b>，需重新开始匹配。</span></div>
-          <div class="rs-row"><span class="badge b-blue"><i class="bdot"></i>匹配中</span><span class="rs-txt">已发起匹配：只显示已命中数量与匹配范围；操作列的「推送审核 / 开始匹配 / 编辑 / 删除」仍可见，但点击会提示匹配进行中，不可操作；匹配完成后进入「待推送」。</span></div>
-          <div class="rs-row"><span class="badge b-orange"><i class="bdot"></i>待推送</span><span class="rs-txt">匹配完成、尚未推送审核；「查看玩法」只读查看命中名单，「推送审核」打开推送审核确认弹窗并确认推送。<b>确认前不会推送审核</b>。后续有新玩法需再次匹配时，可直接点击「开始匹配」，会替换当前待推送结果且原结果不会推送审核。</span></div>
-          <div class="rs-row"><span class="badge b-green"><i class="bdot"></i>已确认</span><span class="rs-txt">本次批次已推送审核，显示「已推送 N」或「已确认」；操作列提供「开始匹配」，可随时选新的时间范围再次匹配，无需修改条件。</span></div>
+          <div class="rs-row"><span class="badge b-gray"><i class="bdot"></i>尚未匹配</span><span class="rs-txt">新建或编辑保存后、尚未匹配；列表匹配玩法列显示「尚未匹配」，点击操作列「发起匹配」在匹配确认弹窗选择时间范围。<b>编辑已确认配置并保存会清空当前结果</b>，需重新发起匹配。</span></div>
+          <div class="rs-row"><span class="badge b-blue"><i class="bdot"></i>匹配中</span><span class="rs-txt">已发起匹配：只显示已命中数量与匹配范围，不展示「推送审核」按钮；操作列的「发起匹配 / 编辑 / 删除」仍可见，但点击会提示匹配进行中，不可操作；匹配完成后进入「待推送」。</span></div>
+          <div class="rs-row"><span class="badge b-orange"><i class="bdot"></i>待推送</span><span class="rs-txt">匹配完成、尚未推送审核；「查看玩法」只读查看命中名单，「推送审核」打开推送审核确认弹窗并确认推送。<b>确认前不会推送审核</b>。后续有新玩法需再次匹配时，可直接点击「发起匹配」，会替换当前待推送结果。</span></div>
+          <div class="rs-row"><span class="badge b-green"><i class="bdot"></i>已确认</span><span class="rs-txt">本次批次已推送审核，显示「已推送 K」（实际推送数量）；有命中即可「查看玩法」。操作列提供「发起匹配」，可随时选新的时间范围再次匹配，无需修改条件。</span></div>
         </div>
         <div class="rule-note">所有配置均可删除；编辑或删除不影响<b>已推送</b>的审核单。新发布的玩法不会自动推审。</div>
       </div>
       <div class="rule-sec">
         <h4><span class="rn">4</span>匹配和推送的口径是什么？</h4>
-        <p>每次匹配按「不限」或「开始时间至今」统计发布、且满足全部条件行的存量玩法，扫完即结束；匹配完成时间与命中名单随批次保存，结果弹窗展示序号、玩法名称、玩法 ID、发布时间与命中关键词。</p>
-        <p>「查看玩法」为只读弹窗，不提供确认按钮；「推送审核确认」弹窗底部点击「确认推送审核」后直接推送人工复审，不再二次确认。推送仅覆盖当前确认的名单，匹配完成后新发布的玩法不计入，也不会自动推审。</p>
+        <p>每次匹配按「不限」或「开始时间至今」统计发布、且满足全部条件行的存量玩法，扫完即结束；匹配完成时间与命中名单随批次保存，结果弹窗展示序号、玩法名称、玩法 ID、版本发布时间、可推送状态与命中关键词。</p>
+        <p>推送前按玩法当前版本判断可推送状态：当前版本尚未推送过审核显示蓝色「本次可推送审核」，此前已推送过显示置灰「历史已送审」；版本以「玩法 ID + 版本发布时间」标识，版本发布时间变化即视为新版本，可再次推送。</p>
+        <p>「查看玩法」为只读弹窗，不提供确认按钮；「推送审核确认」弹窗底部点击「确认推送审核」后，仅「本次可推送审核」的玩法推送人工复审并标记为已送审，「历史已送审」玩法不重复推送。推送后再查看，本次实际推送的显示「本次已送审」，被过滤的仍显示「历史已送审」。推送仅覆盖当前确认的名单，匹配完成后新发布的玩法不计入，也不会自动推审。</p>
       </div>
     </div>
     <div class="modal-ft">
@@ -771,8 +810,9 @@ input.inp-err{border-color:var(--red);box-shadow:0 0 0 2px rgba(245,63,63,.12);}
 <div id="toast"></div>
 
 <script>
-const KEY = 'kw_config_v11';
-const LOG_KEY = 'kw_log_v8';
+const KEY = 'kw_config_v13';
+const LOG_KEY = 'kw_log_v10';
+const SENT_KEY = 'kw_sent_versions_v2';
 const ME = '李四';
 const DAY = 86400000;
 
@@ -858,12 +898,41 @@ function configHit(c, play){
 /* ---------- 存储 ---------- */
 let db = [];
 let logs = [];
+let sentVersions = {};
 let editingId = null;
 let draftConds = [];
 let page = 1;
 const PAGE_SIZE = 8;
-let filters = {kw:''};
+let filters = {kw:'', date:''};
 let taskSeq = 0;
+
+/* 玩法当前版本标识：玩法 ID + 版本发布时间（版本发布时间变化即视为新版本） */
+function versionKeyOf(p){ return p.id + '@' + p.published_at; }
+function isVersionSent(p){ return !!(p && sentVersions[versionKeyOf(p)]); }
+function markPlaySent(p, at){ if(p) sentVersions[versionKeyOf(p)] = at || fmt(new Date()); }
+function markRunSent(r, at){
+  const pushed = [];
+  if(!r || !Array.isArray(r.matched)) return pushed;
+  r.matched.forEach(pid => {
+    const p = POOL.find(x => x.id === pid);
+    if(!p || isVersionSent(p)) return;
+    markPlaySent(p, at);
+    pushed.push(pid);
+  });
+  return pushed;
+}
+function loadSent(){
+  try{
+    const raw = storeGet(SENT_KEY);
+    if(raw === null) return null;
+    const parsed = JSON.parse(raw);
+    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const out = {};
+    Object.keys(parsed).forEach(k => { if(typeof parsed[k] === 'string') out[k] = parsed[k]; });
+    return out;
+  }catch(e){ return null; }
+}
+function saveSent(){ return storeSet(SENT_KEY, JSON.stringify(sentVersions)); }
 
 function seed(){
   const now = new Date(); now.setSeconds(0,0);
@@ -899,7 +968,7 @@ function seed(){
     {id:'KW2026120106',
      conditions:[{field_scope:'name', join:'or', keywords:['福利','盛典']}],
      enabled:true, created_by:'李四', created_at:fmt(addDays(now,-4))},
-    /* 0107：新增后尚未开始匹配 */
+    /* 0107：新增后尚未发起匹配 */
     {id:'KW2026120107',
      conditions:[{field_scope:'both', join:'or', keywords:['满减','优惠券']}],
      enabled:false, created_by:'李四', created_at:nowStr}
@@ -913,7 +982,7 @@ function seed(){
       return ts >= f && ts <= t && configHit(cfg, p);
     }).map(p => p.id);
     return {from:from || null, to:to, status:'done', matched:matched, cursor:POOL.length,
-            token:++taskSeq, started_at:nowStr, finished_at:nowStr, confirmed_at:null};
+            token:++taskSeq, started_at:nowStr, finished_at:nowStr, confirmed_at:null, pushed:null};
   }
   function confirmSeed(c, range){
     const r = buildRun(c, range[0], range[1]);
@@ -921,6 +990,8 @@ function seed(){
     r.confirmed_at = nowStr;
     c.run = r;
   }
+
+  sentVersions = {};
 
   /* 0101 / 0102 / 0105：已推送审核，最近批次已确认 */
   confirmSeed(list[0], [from300, nowStr]);
@@ -933,14 +1004,150 @@ function seed(){
   /* 0104：匹配中（加载后继续扫描） */
   const r4 = buildRun(list[3], from30, nowStr);
   list[3].run = {from:r4.from, to:r4.to, status:'scanning', matched:[], cursor:0,
-                 token:++taskSeq, started_at:nowStr, finished_at:null, confirmed_at:null};
+                 token:++taskSeq, started_at:nowStr, finished_at:null, confirmed_at:null,
+                 log_id:nextLogId()};
 
-  /* 0106：此前已推送一批，再次匹配完成后待推送 */
-  list[5].run = buildRun(list[5], from30, nowStr);
+  /* 0106：此前已推送一批，再次匹配（不限时间）完成后待推送 */
+  list[5].run = buildRun(list[5], null, nowStr);
 
-  /* 0107：新增后尚未开始匹配（无 run） */
+  /* 0107：新增后尚未发起匹配（无 run） */
+
+  /* 已送审版本：已确认批次按创建时间从早到晚标记；0106 此前已推送过一批（仅 P007） */
+  [list[4], list[1], list[0]].forEach(c => { c.run.pushed = markRunSent(c.run, nowStr); });
+  markPlaySent(POOL.find(p => p.id === 'P007'), nowStr);
   return list;
 }
+
+function demoPlaySnap(pid, hits, sent){
+  const p = POOL.find(x => x.id === pid);
+  if(!p) return null;
+  return {id:p.id, name:p.name, published_at:p.published_at, sent:!!sent,
+          hits:(hits || []).map(h => ({field:h[0], keyword:h[1]}))};
+}
+/* 演示日志：精简为覆盖各动作与展示变体的代表性记录，便于演示 */
+function demoLogs(list){
+  const now = new Date(); now.setSeconds(0, 0);
+  const ago = m => fmt(new Date(now.getTime() - m * 60000));
+  const day = 24 * 60;
+  const from = d => fmt(addDays(now, -d));
+  const cfg = id => list.find(c => c.id === id);
+  const c1 = cfg('KW2026120101'), c2 = cfg('KW2026120102'), c3 = cfg('KW2026120103');
+  const c4 = cfg('KW2026120104'), c5 = cfg('KW2026120105'), c6 = cfg('KW2026120106'), c7 = cfg('KW2026120107');
+  const rows = (r) => snapshotConditions(r);
+  const rangeOf = t => { const m = /匹配范围 ([^；]+)/.exec(t || ''); return m ? m[1] : ''; };
+  const push = (time, operator, id, detail, plays, skipped, conditions) => ({
+    time, operator, config_id:id, action:'推送审核', detail,
+    meta:{kind:'push', range:rangeOf(detail), conditions:snapshotConditions(conditions || []),
+          plays:plays || [], skipped:skipped || []}
+  });
+  const match = (time, operator, id, range, conditions, plays) => ({
+    time, operator, config_id:id, action:'发起匹配',
+    detail:'匹配范围 ' + range + '；命中 ' + (plays || []).length + ' 个玩法',
+    meta:{kind:'match', range, conditions:snapshotConditions(conditions || []), plays:plays || []}
+  });
+  const out = [];
+
+  /* ---- 最近：0107 新增未匹配；0106 再次匹配待推送 ---- */
+  out.push({time:ago(0), operator:'李四', config_id:'KW2026120107', action:'新增',
+    detail:'新增关键词', meta:{kind:'add', conditions:rows(c7.conditions)}});
+
+  /* 0104 匹配中：发起即占位的待完成日志（扫描完成后回填命中数量与查看详情） */
+  out.push({id:c4.run.log_id, time:c4.run.started_at, operator:'李四', config_id:'KW2026120104', action:'发起匹配',
+    detail:'正在匹配，请稍等',
+    meta:{kind:'match', pending:true, range:runRangeFull(c4.run), conditions:rows(c4.conditions), plays:[]}});
+
+  out.push(match(ago(3), '李四', 'KW2026120106', runRangeFull(c6.run), c6.conditions,
+    snapshotPlays(c6, c6.run.matched, ['P007'])));
+
+  /* ---- 0101：推送 3 个（不超过 3 个全部列出）→ 编辑（新增关键词） ---- */
+  out.push(push(ago(21 * 60), '张三', 'KW2026120101',
+    '匹配范围 ' + runRangeFull(c1.run) + '；命中 3 个玩法；推送 3 个至人工复审',
+    snapshotPlays(c1, c1.run.pushed || c1.run.matched, []), [], c1.conditions));
+  {
+    const before = [
+      {field_scope:'both', join:'or', keywords:['抽奖','锦鲤']},
+      {field_scope:'both', join:'or', keywords:['免费','限时']}
+    ];
+    out.push({time:ago(23 * 60), operator:'张三', config_id:'KW2026120101', action:'编辑',
+      detail:'新增关键词',
+      meta:{kind:'edit', before:rows(before), after:rows(c1.conditions), reset:true}});
+  }
+
+  /* ---- 编辑：删除关键词（0102）/ 修改条件范围（0105）/ 删除关键词 + 修改条件范围（0103） ---- */
+  {
+    const before = [
+      {field_scope:'name', join:'or', keywords:['秒杀','限时','红包']},
+      {field_scope:'desc', join:'or', keywords:['满减']}
+    ];
+    out.push({time:ago(46 * 60), operator:'张三', config_id:'KW2026120102', action:'编辑',
+      detail:'删除关键词',
+      meta:{kind:'edit', before:rows(before), after:rows(c2.conditions), reset:true}});
+  }
+  {
+    const before = [
+      {field_scope:'name', join:'or', keywords:['618','预售']},
+      {field_scope:'desc', join:'or', keywords:['定金','尾款']}
+    ];
+    out.push({time:ago(71 * 60), operator:'李四', config_id:'KW2026120105', action:'编辑',
+      detail:'修改条件范围',
+      meta:{kind:'edit', before:rows(before), after:rows(c5.conditions), reset:false}});
+  }
+  {
+    const before = [{field_scope:'both', join:'or', keywords:['代金券','返现','满减']}];
+    out.push({time:ago(96 * 60), operator:'王五', config_id:'KW2026120103', action:'编辑',
+      detail:'删除关键词；修改条件范围',
+      meta:{kind:'edit', before:rows(before), after:rows(c3.conditions), reset:false}});
+  }
+
+  /* ---- 删除：已推送（0199）/ 未推送（0198） ---- */
+  {
+    const cond = [
+      {field_scope:'both', join:'or', keywords:['抽奖','锦鲤']},
+      {field_scope:'name', join:'or', keywords:['秒杀']}
+    ];
+    out.push({time:ago(7 * day), operator:'李四', config_id:'KW2026120199', action:'删除',
+      detail:'删除配置，原关键词：抽奖、锦鲤、秒杀',
+      meta:{kind:'delete', conditions:rows(cond), hadPushed:true}});
+  }
+  {
+    const cond = [{field_scope:'desc', join:'or', keywords:['满减','优惠券']}];
+    out.push({time:ago(8 * day), operator:'王五', config_id:'KW2026120198', action:'删除',
+      detail:'删除配置，原关键词：满减、优惠券',
+      meta:{kind:'delete', conditions:rows(cond), hadPushed:false}});
+  }
+
+  /* ---- 推送审核：超过 3 个（0197 六个）/ 部分过滤（0196） ---- */
+  out.push(push(ago(9 * day), '李四', 'KW2026120197',
+    '匹配范围 ' + from(300) + ' 至 ' + ago(9 * day) + '；命中 6 个玩法；推送 6 个至人工复审',
+    [
+      demoPlaySnap('P001', [['名称','抽奖']]),
+      demoPlaySnap('P002', [['描述','红包雨']]),
+      demoPlaySnap('P003', [['描述','代金券']]),
+      demoPlaySnap('P004', [['名称','秒杀']]),
+      demoPlaySnap('P006', [['描述','返现']]),
+      demoPlaySnap('P013', [['描述','返现']])
+    ], [],
+    [{field_scope:'both', join:'or', keywords:['抽奖','红包雨','代金券','秒杀','返现']}]));
+
+  out.push(push(ago(10 * day), '王五', 'KW2026120196',
+    '匹配范围 不限 至 ' + ago(10 * day) + '；命中 4 个玩法；推送 2 个至人工复审；2 个版本已送审，跳过重复推送',
+    [
+      demoPlaySnap('P006', [['描述','返现']]),
+      demoPlaySnap('P013', [['描述','返现']])
+    ],
+    [
+      demoPlaySnap('P003', [['描述','代金券']], true),
+      demoPlaySnap('P007', [['名称','福利']], true)
+    ],
+    [{field_scope:'both', join:'or', keywords:['返现','代金券','福利']}]));
+
+  /* ---- 发起匹配：0 命中（历史配置 0191） ---- */
+  out.push(match(ago(12 * day + 30), '王五', 'KW2026120191', '不限 至 ' + ago(12 * day + 30),
+    [{field_scope:'both', join:'or', keywords:['内部测试关键词']}], []));
+
+  return out.sort((a, b) => a.time < b.time ? 1 : a.time > b.time ? -1 : 0);
+}
+
 /* 部分浏览器在 file:// 下禁用本地存储，统一通过 try/catch 访问，失败时内存内照常使用 */
 function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function storeSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
@@ -959,7 +1166,10 @@ function normalizeRun(r){
     token: r.token || ++taskSeq,
     started_at: r.started_at || fmt(new Date()),
     finished_at: r.finished_at || null,
-    confirmed_at: r.confirmed_at || null
+    confirmed_at: r.confirmed_at || null,
+    log_id: typeof r.log_id === 'string' && r.log_id ? r.log_id : null,
+    pushed: (st === 'confirmed' && Array.isArray(r.pushed))
+      ? r.pushed.filter(x => typeof x === 'string') : null
   };
   if(st === 'scanning'){
     out.finished_at = null; out.confirmed_at = null;
@@ -987,13 +1197,28 @@ function load(){
   const valid = Array.isArray(parsed)
     ? parsed.filter(c => c && typeof c === 'object' && typeof c.id === 'string' && c.id)
     : [];
+  const storedSent = loadSent();
   if(hasStored && Array.isArray(parsed)){
     db = valid;
+    if(storedSent){
+      sentVersions = storedSent;
+    }else{
+      /* 兼容旧数据：无已送审记录时，按已确认批次的命中名单回填 */
+      sentVersions = {};
+      db.forEach(c => {
+        if(c.run && c.run.status === 'confirmed'){
+          const pushed = markRunSent(c.run, c.run.confirmed_at || c.run.finished_at || fmt(new Date()));
+          if(!Array.isArray(c.run.pushed)) c.run.pushed = pushed;
+        }
+      });
+      saveSent();
+      saveDb();
+    }
   }else{
     db = seed();
     saveDb();
-  }
-  db.forEach(c => {
+    saveSent();
+  }  db.forEach(c => {
     if(Array.isArray(c.conditions)){
       c.conditions = c.conditions
         .filter(r => r && typeof r === 'object')
@@ -1013,16 +1238,48 @@ function load(){
   });
   try{
     const rawLog = storeGet(LOG_KEY);
-    const parsedLog = rawLog ? JSON.parse(rawLog) : [];
-    logs = Array.isArray(parsedLog) ? parsedLog.filter(l => l && typeof l === 'object') : [];
+    if(rawLog === null){
+      /* 首次进入 / 无日志存储：写入覆盖全部场景的演示日志 */
+      logs = demoLogs(db);
+      ensureLogIds();
+      saveLogs();
+    }else{
+      const parsedLog = JSON.parse(rawLog);
+      logs = Array.isArray(parsedLog) ? parsedLog.filter(l => l && typeof l === 'object') : [];
+      ensureLogIds();
+    }
   }catch(e){ logs = []; }
 }
 function saveDb(){ return storeSet(KEY, JSON.stringify(db)); }
 function saveLogs(){ return storeSet(LOG_KEY, JSON.stringify(logs.slice(0, 500))); }
 
-function pushLog(action, cfg, detail, meta){
+/* 日志唯一 ID：列表行与详情弹窗按 ID 关联，避免日志弹窗打开期间新增日志导致索引错位 */
+let logSeq = 0;
+function nextLogId(){
+  return 'L' + Date.now().toString(36) + (++logSeq).toString(36);
+}
+function ensureLogIds(){
+  const seen = new Set();
+  logs.forEach(l => {
+    if(typeof l.id === 'string' && l.id && !seen.has(l.id)){ seen.add(l.id); return; }
+    let id;
+    do { id = nextLogId(); } while(seen.has(id));
+    l.id = id; seen.add(id);
+  });
+}
+function findLog(key){
+  if(key === undefined || key === null || key === '') return null;
+  const s = String(key);
+  const byId = logs.find(x => x.id === s);
+  if(byId) return byId;
+  if(/^\d+$/.test(s)) return logs[+s] || null;
+  return null;
+}
+
+function pushLog(action, cfg, detail, meta, opts){
   const entry = {
-    time: fmt(new Date()),
+    id: (opts && opts.id) || nextLogId(),
+    time: (opts && opts.time) || fmt(new Date()),
     operator: ME,
     config_id: cfg.id,
     action: action,
@@ -1031,6 +1288,9 @@ function pushLog(action, cfg, detail, meta){
   if(meta) entry.meta = meta;
   logs.unshift(entry);
   saveLogs();
+  /* 日志弹窗打开时同步刷新列表，避免新日志插入后点击行与详情错位 */
+  if($('#logMask') && $('#logMask').classList.contains('show')) renderLogBody();
+  return entry;
 }
 
 /* 日志展开面板用的快照：条件深拷贝 / 推送玩法快照（不依赖后续 POOL 与当前条件） */
@@ -1041,9 +1301,9 @@ function snapshotConditions(conds){
     keywords: (r.keywords || []).slice()
   }));
 }
-function snapshotPlays(c){
+function snapshotPlays(c, ids, sentIds){
   const out = [];
-  ((c.run && c.run.matched) || []).forEach(pid => {
+  (ids || ((c.run && c.run.matched) || [])).forEach(pid => {
     const p = POOL.find(x => x.id === pid);
     if(!p) return;
     const seen = new Set();
@@ -1053,7 +1313,8 @@ function snapshotPlays(c){
       seen.add(k);
       return true;
     }).map(h => ({field: h.field, keyword: h.keyword}));
-    out.push({id: p.id, name: p.name, published_at: p.published_at, hits: hits});
+    const sent = Array.isArray(sentIds) ? sentIds.indexOf(p.id) >= 0 : isVersionSent(p);
+    out.push({id: p.id, name: p.name, published_at: p.published_at, sent: sent, hits: hits});
   });
   return out;
 }
@@ -1080,6 +1341,29 @@ function inRunWindow(run, play){
   const ts = parse(play.published_at).getTime();
   return ts >= f && ts <= t;
 }
+/* 匹配完成：把发起时占位的日志回填为已出结果（保留发起时间，不新增第二条日志） */
+function finalizeMatchLog(c){
+  const r = c.run;
+  if(!r) return;
+  const range = runRangeFull(r);
+  const n = r.matched.length;
+  const detail = '匹配范围 ' + range + '；命中 ' + n + ' 个玩法';
+  const log = r.log_id ? logs.find(l => l.id === r.log_id) : null;
+  if(log && log.meta && log.meta.kind === 'match'){
+    log.detail = detail;
+    log.meta.pending = false;
+    log.meta.range = range;
+    log.meta.plays = snapshotPlays(c, r.matched);
+    saveLogs();
+    if($('#logMask') && $('#logMask').classList.contains('show')) renderLogBody();
+    return;
+  }
+  /* 兜底：占位日志被截断或缺失时，按发起时间补一条完成日志 */
+  const entry = pushLog('发起匹配', c, detail, {
+    kind:'match', range, conditions: snapshotConditions(c.conditions), plays: snapshotPlays(c, r.matched)
+  }, {time: r.started_at || fmt(new Date())});
+  r.log_id = entry.id;
+}
 function scheduleScan(cfgId, token){
   clearScanTimer(cfgId);
   scanTimers[cfgId] = setTimeout(() => {
@@ -1096,9 +1380,12 @@ function scheduleScan(cfgId, token){
     if(r.cursor >= POOL.length){
       r.status = 'done';
       r.finished_at = fmt(new Date());
+      finalizeMatchLog(cur);
       delete scanTimers[cfgId];
       saveDb(); render();
-      toast('匹配完成：命中 ' + r.matched.length + ' 个玩法，请查看后推送审核');
+      toast(r.matched.length
+        ? '匹配完成：命中 ' + r.matched.length + ' 个玩法，请查看后推送审核'
+        : '匹配完成：未命中任何玩法');
       return;
     }
     saveDb(); render();
@@ -1108,13 +1395,18 @@ function scheduleScan(cfgId, token){
 function startRun(cfg, from, to){
   clearScanTimer(cfg.id);
   cfg.run = {from:from || null, to:to, status:'scanning', matched:[], cursor:0, token:++taskSeq,
-             started_at:fmt(new Date()), finished_at:null, confirmed_at:null};
-  pushLog('发起匹配', cfg, '匹配范围 ' + (from ? from + ' 至 ' + to : '不限 至 ' + to));
+             started_at:fmt(new Date()), finished_at:null, confirmed_at:null, pushed:null, log_id:null};
+  /* 发起即占位：先按发起时间记一条「正在匹配」日志，完成后回填命中数量与查看详情 */
+  const entry = pushLog('发起匹配', cfg, '正在匹配，请稍等', {
+    kind:'match', pending:true, range: runRangeFull(cfg.run),
+    conditions: snapshotConditions(cfg.conditions), plays:[]
+  }, {time: cfg.run.started_at});
+  cfg.run.log_id = entry.id;
   saveDb();
   closeMask('rangeMask');
   render();
   scheduleScan(cfg.id, cfg.run.token);
-  toast('已开始匹配…');
+  toast('已发起匹配…');
 }
 function resumeScans(){
   db.forEach(c => {
@@ -1123,13 +1415,22 @@ function resumeScans(){
 }
 
 /* ---------- 列表 ---------- */
+/* 匹配时间段是否包含所选日期：不限（无开始时间）始终展示；无匹配批次不展示 */
+function dateInRun(r, date){
+  if(!r || !r.to) return false;
+  if(!r.from) return true;
+  const d = String(date);
+  return String(r.from).slice(0, 10) <= d && d <= String(r.to).slice(0, 10);
+}
 function filtered(){
   const q = normalize(filters.kw);
+  const date = filters.date || '';
   return db.filter(c => {
     if(q){
       const hit = (c.conditions || []).some(r => (r.keywords || []).some(k => normalize(k).includes(q)));
       if(!hit) return false;
     }
+    if(date && !dateInRun(c.run, date)) return false;
     return true;
   }).sort((a,b) => parse(b.created_at) - parse(a.created_at));
 }
@@ -1192,16 +1493,14 @@ function condDetailHTML(c, opts){
       + '</div>';
   });
   if(withNote){
-    html += '<div class="cond-note">命中以上全部条件仅代表进入匹配名单：每次匹配按所选时间范围统计发布的存量玩法，匹配完成后需在「推送审核确认」中确认，才会推送人工复审；新发布的玩法不会自动推审。</div>';
+    html += '<div class="cond-note">命中以上全部条件仅代表进入匹配名单：每次匹配按所选时间范围统计发布的存量玩法，匹配完成后需在「推送审核确认」中确认，才会推送人工复审。</div>';
   }
   return html;
 }
 
-let condCfgId = null;
 function openCondDetail(id){
   const c = db.find(x => x.id === id);
   if(!c){ toast('配置不存在', true); return; }
-  condCfgId = id;
   $('#condTitle').textContent = '匹配条件 · ' + c.id;
   $('#condBody').innerHTML = condDetailHTML(c);
   $('#condMask').classList.add('show');
@@ -1256,10 +1555,10 @@ function openRange(id){
   rangeCfgId = id;
   const now = new Date(); now.setSeconds(0, 0);
   $('#rangeCond').innerHTML = condDetailHTML(c, {note:false});
-  $('#runStart').textContent = '开始匹配';
+  $('#runStart').textContent = '发起匹配';
   const warn = $('#rangeWarn');
   if(c.run && c.run.status === 'done'){
-    warn.textContent = '当前已有待推送的匹配结果（' + runRangeFull(c.run) + '），重新匹配将替换它，原结果不会推送审核。';
+    warn.textContent = '当前已有待推送的匹配结果（' + runRangeFull(c.run) + '），重新匹配将替换它。';
     warn.style.display = '';
   }else{
     warn.style.display = 'none'; warn.textContent = '';
@@ -1302,23 +1601,56 @@ function chipsHTML(c, p){
     return true;
   }).map(h => '<span class="pl-kw"><i>' + esc(h.field) + '</i>' + esc(h.keyword) + '</span>').join('');
 }
+function allMatchedSent(c){
+  const ids = (c && c.run && c.run.matched) || [];
+  if(!ids.length) return false;
+  return ids.every(pid => {
+    const p = POOL.find(x => x.id === pid);
+    return !p || isVersionSent(p);
+  });
+}
 function resultLeadHTML(r, n){
   const range = esc(runRangeFull(r));
   const fin = esc(r.finished_at || '');
+  if(n === 0){
+    return '匹配完成（范围 ' + range + '，完成于 ' + fin + '），共命中 <b>0</b> 个玩法；无法推送审核。';
+  }
   if(r.status === 'done'){
     return '匹配完成（范围 ' + range + '，完成于 ' + fin + '），共命中 <b>' + n + '</b> 个玩法；请查看后确认推送。';
   }
-  return '匹配完成（范围 ' + range + '，完成于 ' + fin + '），共命中 <b>' + n + '</b> 个玩法；已推送审核。';
+  const pushedN = Array.isArray(r.pushed) ? r.pushed.length : null;
+  if(pushedN === null){
+    return '匹配完成（范围 ' + range + '，完成于 ' + fin + '），共命中 <b>' + n + '</b> 个玩法；已推送审核。';
+  }
+  const skipped = n - pushedN;
+  const tail = pushedN > 0
+    ? '本次推送 <b>' + pushedN + '</b> 个至人工复审' + (skipped > 0 ? '，' + skipped + ' 个历史已送审跳过。' : '。')
+    : '本次未推送玩法（' + skipped + ' 个历史已送审跳过）。';
+  return '匹配完成（范围 ' + range + '，完成于 ' + fin + '），共命中 <b>' + n + '</b> 个玩法；' + tail;
+}
+function pushStateHTML(p, r){
+  if(r && r.status === 'confirmed'){
+    const pushed = Array.isArray(r.pushed) ? r.pushed : [];
+    if(pushed.indexOf(p.id) >= 0){
+      return '<span class="push-state done" title="本次推送审核已推送至人工复审">本次已送审</span>';
+    }
+    return '<span class="push-state sent" title="本次匹配时该版本已推送过审核，未重复推送">历史已送审</span>';
+  }
+  if(isVersionSent(p)){
+    return '<span class="push-state sent" title="当前版本此前已推送过审核，确认时不会重复推送">历史已送审</span>';
+  }
+  return '<span class="push-state ready" title="当前版本尚未推送过审核，确认后推送人工复审">本次可推送审核</span>';
 }
 function resultModalHTML(c){
   const r = c.run;
   const n = r.matched.length;
-  const condBox = '<div class="plays-cond"><span class="plays-cond-lb">匹配条件</span>'
-    + '<div class="plays-cond-body">' + condSummaryHTML(c) + '</div></div>';
+  const confirmed = r.status === 'confirmed';
+  const condBox = '<div class="plays-cond-full">'
+    + '<div class="log-panel-hd">匹配条件</div>'
+    + logCondHTML(c.conditions)
+    + '</div>';
   if(!n){
-    const tail = r.status === 'confirmed'
-      ? '本次匹配未命中任何玩法，未产生审核单。'
-      : '按当前规则没有命中存量玩法，确认后不会产生审核单。';
+    const tail = '按当前规则没有匹配到对应玩法，无法推送审核。';
     return '<div class="cond-lead">' + resultLeadHTML(r, 0) + '</div>'
       + condBox
       + '<div class="plays-empty"><div class="big">未命中任何玩法</div>' + tail + '</div>';
@@ -1331,15 +1663,21 @@ function resultModalHTML(c){
       + '<td><div class="pl-nm">' + esc(p.name) + '</div></td>'
       + '<td class="pl-pid">' + esc(p.id) + '</td>'
       + '<td class="pl-pub">' + esc(p.published_at) + '</td>'
+      + '<td class="pl-state">' + pushStateHTML(p, r) + '</td>'
       + '<td><div class="pl-hits">' + chipsHTML(c, p) + '</div></td>'
       + '</tr>';
   }).join('');
+  const stateCol = confirmed ? '送审结果' : '可推送状态';
+  const tip = confirmed
+    ? '「本次已送审」为本次实际推送至人工复审的玩法；「历史已送审」为该玩法在本次匹配时当前版本已推送过审核，未重复推送。'
+    : '「历史已送审」表示该玩法当前版本此前已推送过审核，确认时不会重复推送；仅「本次可推送审核」的玩法会进入人工复审。';
   return '<div class="cond-lead">' + resultLeadHTML(r, n) + '</div>'
     + condBox
     + '<div class="plays-scroll"><table class="plays-table"><thead><tr>'
     + '<th class="pl-idx">#</th><th class="pl-cname">玩法名称</th><th class="pl-pid">玩法 ID</th>'
-    + '<th class="pl-pub">发布时间</th><th>命中关键词</th>'
-    + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    + '<th class="pl-pub">版本发布时间</th><th class="pl-state">' + stateCol + '</th><th>命中关键词</th>'
+    + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<div class="plays-tip">' + tip + '</div>';
 }
 let resultCfgId = null;
 let resultMode = 'view';
@@ -1349,6 +1687,7 @@ function openViewResult(id){
   if(!c.run || c.run.status === 'scanning'){ toast('匹配尚未完成，请稍候', true); return; }
   resultCfgId = id;
   resultMode = 'view';
+  $('#resultErr').classList.remove('show');
   $('#resultTitle').textContent = '匹配结果';
   $('#resultBody').innerHTML = resultModalHTML(c);
   $('#resultCancel').textContent = '关闭';
@@ -1360,8 +1699,10 @@ function openPushConfirm(id){
   if(!c){ toast('配置不存在', true); return; }
   if(c.run && c.run.status === 'scanning'){ toast('匹配进行中，请稍候', true); return; }
   if(!c.run || c.run.status !== 'done'){ toast('当前没有待推送的匹配结果', true); return; }
+  if(!c.run.matched || !c.run.matched.length){ toast('按当前规则没有匹配到对应玩法，无法推送审核', true); return; }
   resultCfgId = id;
   resultMode = 'push';
+  $('#resultErr').classList.remove('show');
   $('#resultTitle').textContent = '推送审核确认';
   $('#resultBody').innerHTML = resultModalHTML(c);
   $('#resultCancel').textContent = '取消';
@@ -1374,6 +1715,12 @@ $('#resultConfirm').onclick = () => {
   if(!resultCfgId) return;
   const id = resultCfgId;
   if(resultMode !== 'push'){ closeMask('resultMask'); return; }
+  const c = db.find(x => x.id === id);
+  if(!c || !c.run || c.run.status !== 'done'){ closeMask('resultMask'); return; }
+  if(allMatchedSent(c)){
+    $('#resultErr').classList.add('show');
+    return;
+  }
   closeMask('resultMask');
   finalizeRun(id);
 };
@@ -1381,19 +1728,45 @@ function finalizeRun(id){
   const c = db.find(x => x.id === id);
   if(!c || !c.run || c.run.status !== 'done') return;
   const r = c.run;
+  if(allMatchedSent(c)) return;
   const nowStr = fmt(new Date());
-  const n = r.matched.length;
-  const plays = snapshotPlays(c);
+  const matchedN = r.matched.length;
+  /* 先按推送前状态拍快照：本次推送的记为可推送，已送审跳过的记为已送审 */
+  const matchedSnap = snapshotPlays(c, r.matched, []);
+  const snapById = {};
+  matchedSnap.forEach(p => { snapById[p.id] = p; });
+  const pushedIds = [];
+  r.matched.forEach(pid => {
+    const p = POOL.find(x => x.id === pid);
+    if(!p || isVersionSent(p)) return;
+    markPlaySent(p, nowStr);
+    pushedIds.push(pid);
+  });
+  const pushedN = pushedIds.length;
+  const skippedN = matchedN - pushedN;
+  const skippedIds = r.matched.filter(pid => pushedIds.indexOf(pid) < 0);
+  const pushedSnap = pushedIds.map(pid => snapById[pid]).filter(Boolean);
+  const skippedSnap = skippedIds.map(pid => snapById[pid]).filter(Boolean)
+    .map(p => Object.assign({}, p, {sent:true}));
   c.enabled = true;
   r.status = 'confirmed';
+  r.pushed = pushedIds;
   r.confirmed_at = nowStr;
-  pushLog('推送审核', c,
-    '匹配范围 ' + runRangeFull(r) + '；命中 ' + n + ' 个玩法；'
-    + (n > 0 ? '推送 ' + n + ' 个至人工复审' : '未产生审核单'),
-    {kind:'push', plays: plays});
+  let detail = '匹配范围 ' + runRangeFull(r) + '；命中 ' + matchedN + ' 个玩法；';
+  detail += '推送 ' + pushedN + ' 个至人工复审';
+  if(skippedN > 0) detail += '；' + skippedN + ' 个版本已送审，跳过重复推送';
+  pushLog('推送审核', c, detail, {
+    kind:'push',
+    range: runRangeFull(r),
+    conditions: snapshotConditions(c.conditions),
+    plays: pushedSnap,
+    skipped: skippedSnap
+  });
   saveDb();
+  saveSent();
   render();
-  toast(n > 0 ? '已推送 ' + n + ' 个玩法至人工复审' : '已确认，本次无命中玩法');
+  toast('已推送 ' + pushedN + ' 个玩法至人工复审'
+    + (skippedN > 0 ? '（' + skippedN + ' 个历史已送审跳过）' : ''));
 }
 
 function openRule(){ $('#ruleMask').classList.add('show'); }
@@ -1401,14 +1774,15 @@ function openRule(){ $('#ruleMask').classList.add('show'); }
 function resetDemo(){
   confirmDialog({
     title: '重置演示数据',
-    body: '将清空当前全部配置与操作日志，并恢复 7 条演示配置。',
+    body: '将清空当前全部配置与操作日志，并恢复 7 条演示配置与覆盖全部场景的演示日志。',
     okText: '确认重置',
     danger: true,
     onOk: () => {
       Object.keys(scanTimers).forEach(clearScanTimer);
       db = seed();
-      logs = [];
-      saveDb(); saveLogs();
+      logs = demoLogs(db);
+      ensureLogIds();
+      saveDb(); saveSent(); saveLogs();
       clearFilters();
       page = 1;
       render();
@@ -1435,12 +1809,13 @@ function taskCellHTML(c){
     ? '<button type="button" class="task-view" data-view="' + esc(c.id) + '">查看玩法</button>'
     : '';
   let tags = '';
-  if(done){
+  if(done && n === 0){
+    tags += '<span class="pushed-tag muted" title="按当前规则没有匹配到对应玩法，无法推送审核">未命中</span>';
+  }else if(done){
     tags += '<span class="pushed-tag wait">待推送</span>';
   }else{
-    tags += n > 0
-      ? '<span class="pushed-tag" title="本次推送 ' + n + ' 个玩法至人工复审">已推送 ' + n + '</span>'
-      : '<span class="pushed-tag muted" title="本次未命中玩法，未产生审核单">已确认</span>';
+    const pushedN = Array.isArray(r.pushed) ? r.pushed.length : n;
+    tags += '<span class="pushed-tag" title="本次推送 ' + pushedN + ' 个玩法至人工复审">已推送 ' + pushedN + '</span>';
   }
   return '<div class="task-n' + (n === 0 ? ' zero' : '') + '">'
     + '<span>' + n + ' 个玩法</span>'
@@ -1460,7 +1835,7 @@ function render(){
   const tbody = $('#tbody');
 
   if(slice.length === 0){
-    const hasFilter = filters.kw;
+    const hasFilter = !!(filters.kw || filters.date);
     const ico = hasFilter
       ? '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="9" width="30" height="34" rx="4" stroke="#C9CDD4" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M17 19h11M17 26h7" stroke="#C9CDD4" stroke-width="1.8" stroke-linecap="round"/><circle cx="34" cy="31" r="9" stroke="#98A0AA" stroke-width="2.2"/><path d="M41 38l6.5 6.5" stroke="#98A0AA" stroke-width="2.2" stroke-linecap="round"/></svg>'
       : '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="9" width="38" height="34" rx="4" stroke="#C9CDD4" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M15 19h22M15 26h14" stroke="#C9CDD4" stroke-width="1.8" stroke-linecap="round"/><path d="M26 33v8M22 37l4 4 4-4" stroke="#98A0AA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1475,13 +1850,13 @@ function render(){
 
   tbody.innerHTML = slice.map(c => {
     const st = runStage(c);
+    const hasMatch = !!(c.run && c.run.matched && c.run.matched.length);
     let primary = '';
-    if(st === 'idle' || st === 'confirmed'){
-      primary = '<button class="btn-text strong" data-run="' + c.id + '">开始匹配</button>';
-    }else if(st === 'scanning' || st === 'pending'){
-      primary = '<button class="btn-text strong" data-push="' + c.id + '">推送审核</button>'
-        + '<button class="btn-text strong" data-run="' + c.id + '">开始匹配</button>';
+    /* 推送审核仅在匹配完成且有命中时展示；匹配中与 0 命中均不展示 */
+    if(st === 'pending' && hasMatch){
+      primary += '<button class="btn-text strong" data-push="' + c.id + '">推送审核</button>';
     }
+    primary += '<button class="btn-text strong" data-run="' + c.id + '">发起匹配</button>';
     const busy = st === 'scanning';
     return '<tr data-id="' + c.id + '">'
       + '<td><span class="cfg-id">' + esc(c.id) + '</span></td>'
@@ -1717,32 +2092,12 @@ function openEdit(id){
     : [{field_scope:'both', join:'or', keywords:[]}];
 
   $('#errKw').classList.remove('show');
+  $('#errSave').classList.remove('show');
   renderConds(0);
   $('#editMask').classList.add('show');
 }
 
 /* ---------- 保存 ---------- */
-function diffDetail(oldConds, newConds){
-  const parts = [];
-  const oldK = new Set(oldConds.flatMap(r => r.keywords.map(normalize)));
-  const newK = new Set(newConds.flatMap(r => r.keywords.map(normalize)));
-  const added = newConds.flatMap(r => r.keywords).filter(k => !oldK.has(normalize(k)));
-  const removed = oldConds.flatMap(r => r.keywords).filter(k => !newK.has(normalize(k)));
-  if(added.length || removed.length){
-    let t = '关键词';
-    if(added.length) t += ' <span class="add">+' + esc(added.join('、')) + '</span>';
-    if(removed.length) t += ' <span class="del">-' + esc(removed.join('、')) + '</span>';
-    parts.push(t);
-  }
-  if(oldConds.length !== newConds.length){
-    parts.push('条件行 ' + oldConds.length + ' → ' + newConds.length);
-  } else {
-    const sig = arr => arr.map(r => r.field_scope + ':' + r.join).join('|');
-    if(sig(oldConds) !== sig(newConds)) parts.push('条件逻辑有调整');
-  }
-  return parts.length ? parts.join('；') : '无字段变化';
-}
-
 function kwBrief(arr){
   const head = arr.slice(0, 5).join('、');
   return arr.length > 5 ? head + ' 等 ' + arr.length + ' 个' : head;
@@ -1766,6 +2121,7 @@ $('#btnSave').onclick = () => {
   $$('.kwinput').forEach(el => { if(el.value.trim()) addWordsToRow(+el.dataset.row, el.value); });
 
   $('#errKw').classList.remove('show');
+  $('#errSave').classList.remove('show');
 
   for(let i = 0; i < draftConds.length; i++){
     if(!draftConds[i].keywords.length){
@@ -1781,8 +2137,7 @@ $('#btnSave').onclick = () => {
     const c = db.find(x => x.id === editingId);
     if(!c){ closeMask('editMask'); return; }
     if(sameConds(c.conditions, draftConds)){
-      closeMask('editMask');
-      toast('未修改');
+      $('#errSave').classList.add('show');
       return;
     }
     const wasEnabled = !!c.enabled;
@@ -1792,14 +2147,15 @@ $('#btnSave').onclick = () => {
     clearScanTimer(c.id);
     c.enabled = false;
     c.run = null;
-    const detail = diffDetail(beforeConds, c.conditions);
+    const ops = logEditOps(beforeConds, c.conditions);
+    const detail = editOpsText(ops);
     const reset = !!(wasEnabled || hadRun);
-    pushLog('编辑', c, detail + (reset ? '；已重置，需重新匹配并确认推送' : ''),
+    pushLog('编辑', c, detail,
       {kind:'edit', before: beforeConds, after: snapshotConditions(c.conditions), reset: reset});
     saveDb();
     closeMask('editMask');
     render();
-    toast('已保存，可点击「开始匹配」发起匹配');
+    toast('已保存，可点击「发起匹配」发起匹配');
   } else {
     const cfg = {
       id: nextId(),
@@ -1819,7 +2175,7 @@ $('#btnSave').onclick = () => {
     page = 1;
     closeMask('editMask');
     render();
-    toast('已新增，可点击「开始匹配」发起匹配');
+    toast('已新增，可点击「发起匹配」发起匹配');
   }
 };
 
@@ -1828,12 +2184,9 @@ function askDelete(id){
   const c = db.find(x => x.id === id);
   if(!c) return;
   if(c.run && c.run.status === 'scanning'){ toast('匹配进行中，暂不可删除', true); return; }
-  const pendingNote = (c.run && c.run.status === 'done')
-    ? '<div class="tip" style="margin-top:8px">当前有 ' + c.run.matched.length + ' 个待推送的匹配结果，删除后不会推送审核。</div>'
-    : '';
   confirmDialog({
     title: '删除配置',
-    body: '确认是否删除配置 <b>' + esc(c.id) + '</b>？' + pendingNote,
+    body: '确认是否删除配置 <b>' + esc(c.id) + '</b>？',
     okText: '确认删除',
     danger: true,
     onOk: () => {
@@ -1842,8 +2195,7 @@ function askDelete(id){
       const condSnapshot = snapshotConditions(c.conditions);
       db = db.filter(x => x.id !== id);
       pushLog('删除', c, '删除配置，原关键词：'
-        + esc(kwBrief(c.conditions.flatMap(r => r.keywords)))
-        + (hadPushed ? '；已推送审核单不回滚' : ''),
+        + esc(kwBrief(c.conditions.flatMap(r => r.keywords))),
         {kind:'delete', conditions: condSnapshot, hadPushed: hadPushed});
       saveDb();
       render();
@@ -1905,23 +2257,17 @@ function logCmpColHTML(entries, side){
   ).join('');
 }
 
-/* 编辑前后对照：整行签名 LCS 找未变化锚点；锚点之间按位置配对为已修改；多出的行标新增/已删除 */
-function condCompareHTML(bConds, aConds){
+/* 整行签名 LCS 找未变化锚点；锚点之间按位置配对为已修改；多出的行标新增/已删除 */
+function condDiffModel(bConds, aConds){
   const b = bConds || [], a = aConds || [];
   const n = b.length, m = a.length;
   const sigB = b.map(logRowSig), sigA = a.map(logRowSig);
-  const left = [], right = [];
-  const sortedB = sigB.slice().sort().join('\u0002');
-  const sortedA = sigA.slice().sort().join('\u0002');
-  const reorderOnly = n === m && sortedB === sortedA && sigB.join('\u0002') !== sigA.join('\u0002');
-  if(reorderOnly){
+  const left = [], right = [], entries = [];
+  if(n === m && n > 1 && sigB.join('\u0002') !== sigA.join('\u0002')
+      && sigB.slice().sort().join('\u0002') === sigA.slice().sort().join('\u0002')){
     b.forEach((r, i) => left.push({row:r, idx:i, status:'same'}));
     a.forEach((r, i) => right.push({row:r, idx:i, status:'same'}));
-    return '<div class="log-diff-note">仅调整条件行顺序，条件内容未变化。</div>'
-      + '<div class="log-diff">'
-      + '<div class="log-diff-col"><h4>编辑前</h4>' + logCmpColHTML(left, 'before') + '</div>'
-      + '<div class="log-diff-col"><h4>编辑后</h4>' + logCmpColHTML(right, 'after') + '</div>'
-      + '</div>';
+    return {left, right, entries, reorderOnly:true};
   }
   const dp = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
   for(let i = n - 1; i >= 0; i--){
@@ -1944,10 +2290,13 @@ function condCompareHTML(bConds, aConds){
       if(br && ar){
         left.push({row:br, idx:bs + k, status:'mod', other:ar});
         right.push({row:ar, idx:as + k, status:'mod', other:br});
+        entries.push({type:'mod', b:br, a:ar, bi:bs + k, ai:as + k});
       }else if(br){
         left.push({row:br, idx:bs + k, status:'del'});
+        entries.push({type:'del', row:br, bi:bs + k});
       }else{
         right.push({row:ar, idx:as + k, status:'add'});
+        entries.push({type:'add', row:ar, ai:as + k});
       }
     }
   }
@@ -1959,65 +2308,183 @@ function condCompareHTML(bConds, aConds){
     pb = bi + 1; pa = ai + 1;
   });
   emitSegment(pb, n, pa, m);
+  return {left, right, entries, reorderOnly:false};
+}
+
+function condCompareHTML(bConds, aConds){
+  const model = condDiffModel(bConds, aConds);
   return '<div class="log-diff">'
-    + '<div class="log-diff-col"><h4>编辑前</h4>' + logCmpColHTML(left, 'before') + '</div>'
-    + '<div class="log-diff-col"><h4>编辑后</h4>' + logCmpColHTML(right, 'after') + '</div>'
+    + '<div class="log-diff-col"><h4>编辑前</h4>' + logCmpColHTML(model.left, 'before') + '</div>'
+    + '<div class="log-diff-col"><h4>编辑后</h4>' + logCmpColHTML(model.right, 'after') + '</div>'
     + '</div>';
 }
 
-function logDetailHTML(l){
-  let html = l.detail || '';
-  const meta = l.meta;
-  if(meta && meta.kind === 'push' && Array.isArray(meta.plays) && meta.plays.length){
-    html += '：' + meta.plays.slice(0, 3).map(p => esc(p.id + ' ' + p.name)).join('、');
-  }
-  return html;
+/* 编辑动作统一归为三类操作：新增关键词 / 删除关键词 / 修改条件范围（整行增删归入关键词增删） */
+function logEditOps(bConds, aConds){
+  const model = condDiffModel(bConds, aConds);
+  let addKw = false, delKw = false, scopeChg = false;
+  model.entries.forEach(e => {
+    if(e.type === 'add'){ addKw = true; return; }
+    if(e.type === 'del'){ delKw = true; return; }
+    if(e.b.field_scope !== e.a.field_scope || e.b.join !== e.a.join) scopeChg = true;
+    const bK = new Set((e.b.keywords || []).map(normalize));
+    const aK = new Set((e.a.keywords || []).map(normalize));
+    if((e.a.keywords || []).some(k => !bK.has(normalize(k)))) addKw = true;
+    if((e.b.keywords || []).some(k => !aK.has(normalize(k)))) delKw = true;
+  });
+  return {addKw: addKw, delKw: delKw, scopeChg: scopeChg};
+}
+function logEditOpsHTML(bConds, aConds){
+  const ops = logEditOps(bConds, aConds);
+  const out = [];
+  if(ops.addKw) out.push('<span class="dft dft-add">新增关键词</span>');
+  if(ops.delKw) out.push('<span class="dft dft-op-del">删除关键词</span>');
+  if(ops.scopeChg) out.push('<span class="dft dft-scope">修改条件范围</span>');
+  return out.length ? out.join('') : '<span class="dft dft-neutral">无变化</span>';
+}
+function editOpsText(ops){
+  const out = [];
+  if(ops.addKw) out.push('新增关键词');
+  if(ops.delKw) out.push('删除关键词');
+  if(ops.scopeChg) out.push('修改条件范围');
+  return out.length ? out.join('；') : '无变化';
 }
 
-function logMoreHTML(l, idx){
+/* 推送审核摘要：列表只展示数字结论，弹窗内不重复标签（名单标题已含数量） */
+function logPushSummaryHTML(meta, inModal){
+  const plays = meta.plays || [], skipped = meta.skipped || [];
+  const pN = plays.length, sN = skipped.length, n = pN + sN;
+  const rangeHtml = (inModal && meta.range)
+    ? '<div class="ls-range">匹配范围：' + esc(meta.range) + '</div>' : '';
+  if(inModal) return rangeHtml;
+  if(n === 0){
+    return '<div class="ls-tags">'
+      + '<span class="dft dft-neutral">命中 0 个玩法</span>'
+      + '<span class="dft dft-neutral">未产生审核单</span>'
+      + '</div>';
+  }
+  let tags = '<div class="ls-tags"><span class="dft dft-neutral">命中 ' + n + ' 个玩法</span>';
+  if(pN > 0) tags += '<span class="dft dft-ok">推送 ' + pN + ' 个</span>';
+  else tags += '<span class="dft dft-neutral">推送 0 个</span>';
+  tags += '</div>';
+  return tags;
+}
+
+/* 发起匹配摘要：未完成显示「正在匹配，请稍等」，完成后列表只展示命中数量，弹窗内不重复标签 */
+function logMatchSummaryHTML(meta, inModal){
+  if(meta.pending) return '<div class="ls-line">正在匹配，请稍等</div>';
+  const n = (meta.plays || []).length;
+  const rangeHtml = (inModal && meta.range)
+    ? '<div class="ls-range">匹配范围：' + esc(meta.range) + '</div>' : '';
+  if(inModal) return rangeHtml;
+  return '<div class="ls-tags"><span class="dft dft-neutral">命中 ' + n + ' 个玩法</span></div>';
+}
+
+/* 日志详情摘要：有快照按动作生成结构化摘要；无快照的旧日志回退 detail 原文 */
+function logSummaryHTML(l, opts){
+  const inModal = !!(opts && opts.inModal);
+  const meta = l.meta;
+  if(!meta) return l.detail ? '<div class="ls-line">' + l.detail + '</div>' : '';
+  if(meta.kind === 'push') return logPushSummaryHTML(meta, inModal);
+  if(meta.kind === 'match') return logMatchSummaryHTML(meta, inModal);
+  if(meta.kind === 'add' || meta.kind === 'delete'){
+    return '<div class="ls-tags">'
+      + (meta.kind === 'add'
+          ? '<span class="dft dft-add">新增关键词</span>'
+          : '<span class="dft dft-op-del">删除关键词</span>')
+      + '</div>';
+  }
+  if(meta.kind === 'edit'){
+    return '<div class="ls-tags">' + logEditOpsHTML(meta.before, meta.after) + '</div>';
+  }
+  return l.detail ? '<div class="ls-line">' + l.detail + '</div>' : '';
+}
+
+function logDetailHTML(l){
+  return logSummaryHTML(l);
+}
+
+function logMoreHTML(l, key){
   const meta = l.meta;
   if(!meta) return '';
-  if(meta.kind === 'push'){
-    const n = (meta.plays || []).length;
-    if(n <= 3) return '';
-  }else if(meta.kind !== 'edit' && meta.kind !== 'add' && meta.kind !== 'delete'){
-    return '';
-  }
-  return '<button type="button" class="log-detail-btn" data-log-detail="' + idx + '">查看详情</button>';
+  if(meta.pending) return '';
+  if(['push','match','edit','add','delete'].indexOf(meta.kind) < 0) return '';
+  return '<button type="button" class="log-detail-btn" data-log-detail="' + esc(String(key)) + '">查看详情</button>';
 }
 
-function logPlaysTableHTML(plays){
+/* 日志玩法快照：与「查看玩法」弹窗同结构（含送审状态快照） */
+function logPushStateHTML(p, kind){
+  if(kind === 'pushed') return '<span class="push-state done" title="本次推送审核已推送至人工复审">本次已送审</span>';
+  if(kind === 'skipped') return '<span class="push-state sent" title="当时该版本已推送过审核，未重复推送">历史已送审</span>';
+  if(p.sent) return '<span class="push-state sent" title="当时该版本已推送过审核">历史已送审</span>';
+  return '<span class="push-state ready" title="当时该版本尚未推送过审核">本次可推送审核</span>';
+}
+function logPlaysTableHTML(plays, kind){
+  const stateCol = kind ? '送审结果' : '可推送状态';
   const rows = plays.map((p, i) =>
     '<tr>'
     + '<td class="pl-idx">' + (i + 1) + '</td>'
     + '<td><div class="pl-nm">' + esc(p.name) + '</div></td>'
     + '<td class="pl-pid">' + esc(p.id) + '</td>'
     + '<td class="pl-pub">' + esc(p.published_at) + '</td>'
+    + '<td class="pl-state">' + logPushStateHTML(p, kind) + '</td>'
     + '<td><div class="pl-hits">' + (p.hits || []).map(h =>
         '<span class="pl-kw"><i>' + esc(h.field) + '</i>' + esc(h.keyword) + '</span>').join('') + '</div></td>'
     + '</tr>').join('');
   return '<div class="plays-scroll log-plays"><table class="plays-table"><thead><tr>'
     + '<th class="pl-idx">#</th><th class="pl-cname">玩法名称</th><th class="pl-pid">玩法 ID</th>'
-    + '<th class="pl-pub">发布时间</th><th>命中关键词</th>'
+    + '<th class="pl-pub">版本发布时间</th><th class="pl-state">' + stateCol + '</th><th>命中关键词</th>'
     + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function logCondSliceHTML(meta, label){
+  const conds = meta.conditions || [];
+  if(!conds.length) return '';
+  return '<div class="log-cond-slice"><div class="log-panel-hd">' + label + '</div>'
+    + logCondHTML(conds) + '</div>';
 }
 
 function logPanelHTML(l){
   const meta = l.meta;
-  if(!meta) return '';
+  if(!meta || meta.pending) return '';
   if(meta.kind === 'push'){
     const plays = meta.plays || [];
-    if(!plays.length) return '';
-    return '<div class="log-panel"><div class="log-panel-hd">推送玩法名单（' + plays.length + ' 个）</div>'
-      + logPlaysTableHTML(plays) + '</div>';
+    const skipped = meta.skipped || [];
+    const condHtml = logCondSliceHTML(meta, '推送时的匹配条件');
+    const total = plays.length + skipped.length;
+    let html = '<div class="log-panel">' + condHtml;
+    if(total === 0){
+      html += '<div class="log-panel-empty">本次未命中任何玩法，未产生审核单。</div>';
+    }else{
+      let title = '推送玩法名单（总计 ' + total + ' 个，已成功推送 ' + plays.length + ' 个';
+      if(skipped.length) title += '，过滤 ' + skipped.length + ' 个';
+      title += '）';
+      html += '<div class="log-panel-hd">' + title + '</div>';
+      if(plays.length) html += logPlaysTableHTML(plays, 'pushed');
+      else html += '<div class="log-panel-empty">本次无成功推送的玩法。</div>';
+      if(skipped.length){
+        html += '<div class="log-panel-hd log-skip-hd">历史已送审跳过（' + skipped.length + ' 个）'
+          + '<span class="log-skip-note">以下玩法在本次匹配时当前版本已推送过审核，本次未重复推送</span></div>'
+          + logPlaysTableHTML(skipped, 'skipped');
+      }
+    }
+    return html + '</div>';
+  }
+  if(meta.kind === 'match'){
+    const plays = meta.plays || [];
+    let html = '<div class="log-panel">'
+      + logCondSliceHTML(meta, '匹配时的条件')
+      + '<div class="log-panel-hd">命中玩法名单（' + plays.length + ' 个）</div>';
+    if(plays.length) html += logPlaysTableHTML(plays);
+    else html += '<div class="log-panel-empty">按当时的条件与匹配范围，未命中任何玩法。</div>';
+    return html + '</div>';
   }
   if(meta.kind === 'edit'){
-    return '<div class="log-panel"><div class="log-panel-hd">匹配条件变更对照'
-      + (meta.reset ? '<span class="log-reset-tag">保存后已重置，需重新匹配并确认推送</span>' : '')
-      + '</div>' + condCompareHTML(meta.before, meta.after) + '</div>';
+    return '<div class="log-panel"><div class="log-panel-hd">匹配条件变更对照</div>'
+      + condCompareHTML(meta.before, meta.after) + '</div>';
   }
   if(meta.kind === 'add'){
-    return '<div class="log-panel"><div class="log-panel-hd">保存时的匹配条件</div>'
+    return '<div class="log-panel"><div class="log-panel-hd">新增时的匹配条件</div>'
       + logCondHTML(meta.conditions) + '</div>';
   }
   if(meta.kind === 'delete'){
@@ -2027,23 +2494,59 @@ function logPanelHTML(l){
   return '';
 }
 
+let logQuery = '';
+
+/* 提取日志中记录的全部关键词：配置条件快照 / 编辑前后条件 / 玩法命中关键词 */
+function logKeywords(l){
+  const out = [];
+  const meta = l.meta || {};
+  const pushConds = cs => (cs || []).forEach(r => {
+    if(r && Array.isArray(r.keywords)) r.keywords.forEach(k => out.push(String(k)));
+  });
+  pushConds(meta.conditions);
+  pushConds(meta.before);
+  pushConds(meta.after);
+  (meta.plays || []).forEach(p => {
+    if(p && Array.isArray(p.hits)) p.hits.forEach(h => { if(h && h.keyword) out.push(String(h.keyword)); });
+  });
+  (meta.skipped || []).forEach(p => {
+    if(p && Array.isArray(p.hits)) p.hits.forEach(h => { if(h && h.keyword) out.push(String(h.keyword)); });
+  });
+  return out;
+}
+function logMatchesQuery(l, q){
+  const nq = normalize(q);
+  if(!nq) return true;
+  const kws = logKeywords(l);
+  if(kws.some(k => normalize(k).includes(nq))) return true;
+  if(!l.meta && l.detail) return normalize(String(l.detail)).includes(nq);
+  return false;
+}
+
 function renderLogBody(){
   const body = $('#logBody');
-  const rows = logs;
   const st = body.scrollTop;
-  if(rows.length === 0){
+  if(logs.length === 0){
     body.innerHTML = '<div class="empty"><div class="big">暂无操作记录</div>'
       + '新增、编辑、发起匹配、推送审核后会在这里留痕</div>';
     return;
   }
+  const q = logQuery;
+  const rows = q ? logs.filter(l => logMatchesQuery(l, q)) : logs;
+  if(rows.length === 0){
+    body.innerHTML = '<div class="empty"><div class="big">未找到包含「' + esc(q) + '」的操作记录</div>'
+      + '试试更换关键词，或清空搜索框查看全部记录</div>';
+    return;
+  }
   const html = rows.map((l, idx) => {
     const cls = ACT_STYLE[l.action] || 'a-edit';
+    const more = logMoreHTML(l, l.id);
     return '<tr>'
       + '<td class="c-time">' + esc(l.time) + '</td>'
       + '<td class="c-cid">' + esc(l.config_id || '-') + '</td>'
       + '<td class="c-user">' + esc(l.operator) + '</td>'
       + '<td class="c-act"><span class="act-tag ' + cls + '">' + esc(l.action) + '</span></td>'
-      + '<td class="log-detail">' + logDetailHTML(l) + logMoreHTML(l, idx) + '</td>'
+      + '<td class="log-detail' + (more ? ' has-more' : '') + '">' + logDetailHTML(l) + more + '</td>'
       + '</tr>';
   }).join('');
   body.innerHTML = '<table class="log-table"><thead><tr>'
@@ -2053,9 +2556,9 @@ function renderLogBody(){
   body.scrollTop = st;
 }
 
-function openLogDetail(idx){
-  const l = logs[idx];
-  if(!l || !l.meta) return;
+function openLogDetail(key){
+  const l = findLog(key);
+  if(!l || !l.meta || l.meta.pending) return;
   const panel = logPanelHTML(l);
   if(!panel){ toast('暂无可查看的详情'); return; }
   const cls = ACT_STYLE[l.action] || 'a-edit';
@@ -2065,41 +2568,54 @@ function openLogDetail(idx){
     + '<span>' + esc(l.time) + '</span>'
     + '<span>配置 ID：' + esc(l.config_id || '-') + '</span>'
     + '<span>操作人：' + esc(l.operator) + '</span>'
-    + '</div>' + panel;
+    + '</div>'
+    + '<div class="ld-summary">' + logSummaryHTML(l, {inModal:true}) + '</div>'
+    + panel;
   $('#logDetailBody').scrollTop = 0;
   $('#logDetailMask').classList.add('show');
 }
 
 function openLogs(){
   $('#logTitle').textContent = '操作日志';
+  logQuery = '';
+  const inp = $('#logSearch');
+  if(inp) inp.value = '';
   renderLogBody();
   $('#logMask').classList.add('show');
 }
 
+$('#logSearch').addEventListener('input', e => {
+  logQuery = e.target.value.trim();
+  renderLogBody();
+  $('#logBody').scrollTop = 0;
+});
+
 $('#logBody').addEventListener('click', e => {
   const btn = e.target.closest && e.target.closest('[data-log-detail]');
   if(!btn) return;
-  openLogDetail(+btn.dataset.logDetail);
+  openLogDetail(btn.dataset.logDetail);
 });
 
 $('#btnNew').onclick = () => openEdit(null);
-$('#condEdit').onclick = () => {
-  const id = condCfgId;
-  closeMask('condMask');
-  closeMask('resultMask');
-  closeMask('rangeMask');
-  if(id) openEdit(id);
-};
 
 function clearFilters(){
-  filters = {kw:''};
+  filters = {kw:'', date:''};
   $('#fKeyword').value = '';
+  $('#fMatchDate').value = '';
+  syncDateClear();
+}
+function syncDateClear(){
+  $('#fDateClear').style.display = $('#fMatchDate').value ? '' : 'none';
 }
 function applyFilters(){
-  filters = {kw: $('#fKeyword').value};
+  filters = {kw: $('#fKeyword').value, date: $('#fMatchDate').value || ''};
+  syncDateClear();
   page = 1; render();
 }
 $('#fKeyword').addEventListener('input', applyFilters);
+$('#fMatchDate').addEventListener('change', applyFilters);
+$('#fMatchDate').addEventListener('input', applyFilters);
+$('#fDateClear').onclick = () => { $('#fMatchDate').value = ''; applyFilters(); };
 $('#prevPage').onclick = () => { if(page > 1){ page--; render(); } };
 $('#nextPage').onclick = () => {
   const n = Math.ceil(filtered().length / PAGE_SIZE);
@@ -2175,7 +2691,7 @@ $('#btnSim').onclick = () => {
   ).join('');
 
   box.innerHTML = '<div class="res-ok">命中 ' + matched.length + ' 条已推送审核的配置，各配置按各自匹配批次分别推送审核</div>'
-    + '<div class="summary">当前不做跨配置、跨批次去重：同一玩法命中多条配置时，会分别随各自配置的匹配批次进入审核。</div>'
+    + '<div class="summary">推送按玩法当前版本去重：同一玩法同一版本只推送一次，先确认的批次实际推送，后续批次展示「历史已送审」并跳过；版本发布时间变化后可再次推送。</div>'
     + '<div class="hit">' + detail + '</div>'
     + judgeHTML;
 };
